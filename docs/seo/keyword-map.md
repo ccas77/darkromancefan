@@ -8,7 +8,7 @@ Work down this list. When a page is done, write DONE + date in the status column
 | Priority | Cluster | Page | Search volume (heads) | Target phrases | Status |
 |---|---|---|---|---|---|
 | 1 | What is dark romance (explainer + beginner picks) | /what-is-dark-romance | 9,670 | what is dark romance; dark romance meaning; dark romance books for beginners; dark romance where to start; definition of dark romance | DONE 27 Nov |
-| 2 | Dark academia romance | /best/dark-academia-romance-books | 2,430 | dark academia romance books; secret society romance books; dark academia dark romance books | head term competitive |
+| 2 | Dark academia romance | /best/dark-academia-romance-books | 2,430 | dark academia romance books; secret society romance books; dark academia dark romance books | head term competitive; DONE 29 Nov |
 | 3 | Stalker romance (incl. masked men) | /best/stalker-romance-books | 1,840 | stalker romance books; stalker dark romance books; dark romance stalker books; masked man dark romance; masked men dark romance books; possessive/spicy/funny/female stalker variants |  |
 | 4 | Why choose / reverse harem dark romance | /best/why-choose-dark-romance-books | 1,680 | why choose romance books; why choose dark romance; dark romance reverse harem books; reverse harem dark romance; books like den of vipers (cross-link) |  |
 | 5 | Dark MM romance | /best/dark-mm-romance-books | 1,440 | dark mm romance books; dark romance mm books; dark gay romance books; mm mafia romance books; mm stalker romance books; mm kidnapping/captive |  |
