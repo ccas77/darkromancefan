@@ -31,7 +31,7 @@ The site only has data from 26 Nov, so both ranges are the same. Previous week: 
 - Top pages: /what-is-dark-romance (8 imp, pos 14.6), / (2, pos 7.5), /best/stalker-romance-books (2, pos 86), /books/haunting-adeline (1, pos 72), /best/dark-academia-romance-books (1, pos 76).
 - "Nearly there" (position 5–20): "dark romance" via /what-is-dark-romance and the homepage.
 - Indexing: 1 indexed (homepage), 49 not indexed, one reason: "Discovered - currently not indexed" (examples: /best, /books/bound-by-honor, /books/bully, /books/butcher-blackbird, /books/corrupt, /books/den-of-vipers, /books/god-of-malice, /books/haunting-adeline). Report last updated 30 Nov.
-- Sitemap: /sitemap.xml Success, 50 discovered, **last read 27 Nov**. The live sitemap now lists 70 URLs, so Google has not yet seen the 20 newer ones through it (they still get found through links and indexing requests).
+- Sitemap: /sitemap.xml Success, 50 discovered, **last read 27 Nov**. The live sitemap now lists 70 URLs, so Google had not yet seen the 20 newer ones through it. Resubmitted on 4 Dec ("Sitemap submitted successfully").
 - Core Web Vitals: no data yet (not enough traffic). HTTPS: 23 good, 0 bad. Breadcrumbs: 20 valid, 0 invalid. Manual actions and security issues: none.
 
 ## Site side (last 7 days)
