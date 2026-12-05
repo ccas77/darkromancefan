@@ -9,7 +9,7 @@ if (!data) return new Response('Not found', { status: 404 });
 const { guide: g, sections, count } = data;
 const site = 'https://www.darkromancefan.com';
 const faq: { q: string; a: string }[] = Array.isArray(g.faq) ? g.faq : [];
-const others = (await allGuides()).filter((x: any) => x.slug !== g.slug).slice(0, 8);
+const others = (await allGuides()).filter((x: any) => x.slug !== g.slug).slice(0, 30);
 const jsonLd: any[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },

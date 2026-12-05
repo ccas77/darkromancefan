@@ -1,14 +1,17 @@
 ---
 import Cover from './Cover.astro';
+import { allGuides } from '../lib/data';
+import { linkifyNote } from '../lib/notelinks';
 // Curated recommendation sections, shared by "Books like X" on book pages and the /best guides.
 const { sections, buy, level = 3 } = Astro.props as { sections: { heading: string; note: string; recs: any[] }[]; buy: string; level?: 2 | 3 };
 const H = level === 2 ? 'h2' : 'h3';
+const guideSlugs = sections.some((x) => x.note) ? new Set<string>((await allGuides()).map((g: any) => g.slug)) : new Set<string>();
 ---
         <nav class="jump" aria-label="Jump to a section">{sections.map((x, i) => <a href={`#recs-${i}`}>{x.heading}</a>)}</nav>
         {sections.map((x, i) => (
           <div class="recgroup" id={`recs-${i}`}>
             <H class="rechead">{x.heading}</H>
-            {x.note && <p class="meta">{x.note}</p>}
+            {x.note && <p class="meta">{linkifyNote(x.note, guideSlugs).map((p) => p.href ? <a href={p.href}>{p.text}</a> : p.text)}</p>}
             <ol class="reclist">
               {x.recs.map((r) => {
                 const cover = r.linked_cover || r.cover_url;
