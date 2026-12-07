@@ -4,6 +4,7 @@ import Signup from '../components/Signup.astro';
 import Cover from '../components/Cover.astro';
 import { q } from '../lib/db';
 import { tropeHref } from '../lib/tropes';
+import { allGuides } from '../lib/data';
 
 // Explainer page targeting "what is dark romance" / "dark romance meaning" / "dark romance books for beginners".
 const startSlugs = ['haunting-adeline', 'lights-out', 'twisted-love', 'the-maddest-obsession', 'butcher-blackbird', 'corrupt', 'i-will-break-you', 'captive-in-the-dark'];
@@ -11,6 +12,8 @@ const books = await q<any>(`SELECT slug, title, author, cover_url FROM books WHE
 const bySlug = Object.fromEntries(books.map((b) => [b.slug, b]));
 const pick = (slug: string) => bySlug[slug];
 const site = 'https://www.darkromancefan.com';
+const guides = await allGuides();
+const guideName = (h1: string) => { const t = h1.split(':')[0].trim(); return t[0].toUpperCase() + t.slice(1); };
 
 const ladder = [
   { slug: 'twisted-love', note: 'Dip a toe in. An obsessive, possessive hero, but the darkness is mostly emotional.' },
@@ -78,6 +81,14 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=600, stale-while-r
       {tropes.map(([t, d]) => <li><a href={tropeHref(t)}><strong>{t[0].toUpperCase() + t.slice(1)}</strong></a>: {d}</li>)}
     </ul>
     <p class="meta">Browse every trope on the site at <a href="/tropes">dark romance by trope</a>, or go straight to the <a href="/best">reading guides</a>.</p>
+
+    {guides.length > 0 && <>
+      <h2>Dark romance books by subgenre</h2>
+      <p>Know which flavour you want? Each guide below is a hand-checked list of the best books in that corner of the genre, newest first.</p>
+      <ul class="guidelinks">
+        {guides.map((g: any) => <li><a href={`/best/${g.slug}`}>{guideName(g.h1)}</a></li>)}
+      </ul>
+    </>}
 
     <h2>Dark romance books for beginners: a reading ladder</h2>
     <p>The easiest way in is to start lighter and work your way down. Each step is darker than the one before.</p>
