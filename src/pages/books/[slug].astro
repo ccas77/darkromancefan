@@ -46,6 +46,7 @@ if (!Astro.url.search) Astro.response.headers.set('Cache-Control', 'public, s-ma
           <div><span class="big" style="color:var(--blood-2)">{rating.n ? rating.spice : '–'}</span><span class="lbl">Spice{rating.n ? ` · ${SPICE[Math.round(rating.spice)]}` : ''}</span></div>
           <div><span class="big">{rating.n ? rating.darkness : '–'}</span><span class="lbl">Darkness{rating.n ? ` · ${DARK[Math.round(rating.darkness)]}` : ''}</span></div>
         </div>
+        <h2 style="font-size:1.05rem;margin:1.2rem 0 .3rem;letter-spacing:0">What is {book.title} about?</h2>
         <p style="font-size:1.08rem">{book.blurb}</p>
         <div class="buy">
           <a class="btn" href={`/go/${book.slug}?store=amazon`} rel="sponsored nofollow">Buy on Amazon</a>

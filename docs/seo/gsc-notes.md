@@ -2,7 +2,24 @@
 
 Replaced every Friday by the weekly SEO review. Latest: **Fri 4 Dec 2026** (first weekly review).
 
-## Steer for the daily session
+## Mid-week update, Thu 10 Dec 2026 (Search Console data 12 Nov to 8 Dec)
+
+**409 impressions in 28 days (was 14 on 4 Dec), 0 clicks, average position 40.** 140 different queries now. Google is showing us; we are not yet ranking high enough to be clicked, except one page.
+
+Done today:
+- /best/dark-hockey-romance-books is at **position 6.6** (57 impressions, 0 clicks; "dark romance hockey" pos 4.3). New sharper title and description to win the click.
+- /best/christmas-dark-romance-books at position 19 with Christmas two weeks away: title and description now say 2026.
+- /what-is-dark-romance: 98 impressions but position 44; the "meaning" searches (dark romance meaning / means / definition / what does dark romance mean) sit at 60-77. Title and h1 now lead with "meaning and definition", plus FAQ answers for "What does dark romance mean?" and "most common dark romance tropes".
+- Every book page now has a "What is <Title> about?" heading above the blurb (Google shows us for "what is hunting adeline about", "hunting adeline synopsis", "what is god of fury about", "god of fury overview").
+
+Steer for the daily session (in addition to the 3 new book pages a day):
+1. **Lords of Pain** gets real search impressions (18; "lords of pain", "lords of pain book", "lords of pain by angel lawson", position ~40) but has NO "books like" section. Give it full recs first, tomorrow.
+2. Books Google already shows us for, so improve their pages before others: Hunting Adeline, God of Fury, Den of Vipers (people search "den of vipers characters" and "den of vipers spicy chapters list"), Vicious by L.J. Shen, Scarred by Emily McIntire ("is scarred spicy"), Credence ("books like credence", "spicy books like credence"), Lights Out ("books like lights out by navessa allen"), The Ritual, Twisted Love, Hooked ("hooked spice level"), Stalking Ginevra, I Will Mend You. For each, make the blurb answer "what is it about" plainly (premise, leads, series place) and make sure tropes are specific.
+3. "dark academia vampire book" (8 impressions, pos 45): add a dark academia vampire section to /best/dark-vampire-romance-books if it lacks one.
+4. "dark sapphic erotica" (9, pos 49) and "dark academia queer erotica" (4): the sapphic guide should use the word "spicy"/"explicit" in its intro and one FAQ answer.
+5. Keep one guide a day; indexing is no longer the bottleneck (50 indexed). Ranking is.
+
+## Steer for the daily session (from 4 Dec review)
 
 1. **Keep the pace at one /best guide and one "books like" page a day. Do not speed up.** Google has crawled almost nothing yet: 49 of 50 known pages are "Discovered - currently not indexed" and none has a crawl date. More pages will not get crawled faster; better-linked pages will.
 2. **Indexing pause rule: not triggered yet.** The site's pages went up from 27 Nov, so none is two weeks old. Check again on Fri 11 Dec: if more than ~60% of pages published 27–30 Nov (then two weeks old) are still not indexed, pause new guides and spend the run on improving existing pages and internal links.
