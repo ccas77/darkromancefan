@@ -246,7 +246,7 @@ ALTER TABLE clicks ADD COLUMN IF NOT EXISTS guide_item_id INT;
 UPDATE books SET tropes = ARRAY(SELECT DISTINCT CASE t
     WHEN 'masked hero' THEN 'masked man' WHEN 'morally grey' THEN 'morally grey hero' WHEN 'obsession' THEN 'obsessive hero'
     WHEN 'serial killer hero' THEN 'serial killer' WHEN 'possessive hero' THEN 'possessive hero' ELSE t END FROM unnest(tropes) t)
-  WHERE tropes && ARRAY['masked hero','morally grey','obsession','serial killer hero']
+  WHERE tropes && ARRAY['masked hero','morally grey','obsession','serial killer hero'];
 
 
 -- Search Console steer 10 Dec 2026: sharper titles for guides ranking on page one or two
