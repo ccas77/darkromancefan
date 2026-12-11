@@ -26,12 +26,13 @@ Work down this list. When a page is done, write DONE + date in the status column
 | 17 | Serial killer romance | /best/serial-killer-romance-books | 360 | serial killer romance books; serial killer dark romance; dark romance serial killer books | DONE 9 Dec (20 books: best, stalker, female serial killer/FMC, FBI + psychologist, dark rom-coms, MM; linked from dark MM + stalker guides; Books like Bound by Honor recs same run) |
 | 18 | Touch her and die | /best/touch-her-and-die-books | 350 | touch her and die books; touch her and die romance books | DONE 10 Dec (20 books: best dark, mafia, romantasy, why choose, sapphic, less dark; linked from dark mafia + sapphic guides; Books like Vicious recs same run) |
 | 19 | Age gap dark romance | /best/age-gap-dark-romance-books | 280 | age gap dark romance books; dark age gap romance books; age gap forbidden romance books | DONE 11 Dec (20 books: best older man, mafia, forbidden guardians/professors/best friend's daughter, stalker, MM; linked from dark-mafia-romance-books, arranged-marriage-dark-romance) |
-| 20 | Werewolf / shifter dark romance | /best/werewolf-dark-romance-books | 220 | werewolf dark romance books; dark shifter romance books |  |
-| 21 | Psychological thriller romance | /best/psychological-thriller-romance-books | 170 | psychological thriller romance books |  |
-| 22 | Christmas dark romance (seasonal: publish by early Dec) | /best/christmas-dark-romance-books | 140 | christmas dark romance books; christmas stalker romance books | DONE 28 Nov |
-| 23 | Priest romance | /best/priest-romance-books | 120 | priest romance books; forbidden priest romance books; priest dark romance books |  |
-| 24 | Dark fae / fantasy | /best/dark-fae-romance-books | 110 | dark fae romance books; dark fantasy romance books (49,500, very competitive) |  |
-| 25 | Villain romance / villain gets the girl | /best/villain-romance-books | 90 | villain romance books; villain gets the girl; dark romance books where the villain gets the girl |  |
+| 20 | Dark romance tropes list (hub; moved up 11 Dec: Google already shows us for these at pos 65-80) | /tropes | n/a (GSC: ~12 impressions/week) | dark romance tropes; dark romance tropes list; dark romance trope; dark romance tropes list for adults; dark academia book tropes | |
+| 21 | Werewolf / shifter dark romance | /best/werewolf-dark-romance-books | 220 | werewolf dark romance books; dark shifter romance books |  |
+| 22 | Psychological thriller romance | /best/psychological-thriller-romance-books | 170 | psychological thriller romance books |  |
+| 23 | Christmas dark romance (seasonal: publish by early Dec) | /best/christmas-dark-romance-books | 140 | christmas dark romance books; christmas stalker romance books | DONE 28 Nov |
+| 24 | Priest romance | /best/priest-romance-books | 120 | priest romance books; forbidden priest romance books; priest dark romance books |  |
+| 25 | Dark fae / fantasy | /best/dark-fae-romance-books | 110 | dark fae romance books; dark fantasy romance books (49,500, very competitive) |  |
+| 26 | Villain romance / villain gets the girl | /best/villain-romance-books | 90 | villain romance books; villain gets the girl; dark romance books where the villain gets the girl |  |
 
 ## Long-tail modifiers worth a section heading on most guides
 with a happy ending · standalone · MM · sapphic · funny / dark rom-com · spicy · less dark · darker · with a strong FMC · he falls first · where he kidnaps her · where the villain gets the girl · with a virgin heroine · with a curvy FMC · with age gap · masked man · with a plot twist
