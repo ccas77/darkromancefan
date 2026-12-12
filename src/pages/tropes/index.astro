@@ -1,18 +1,78 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Signup from '../../components/Signup.astro';
-import { allTropes } from '../../lib/data';
+import { allTropes, allGuides } from '../../lib/data';
 import { tropeHref } from '../../lib/tropes';
 const tropes = await allTropes();
+const tagCount = new Map(tropes.map((t) => [t.trope, t.n]));
+const liveGuides = new Set((await allGuides()).map((g: any) => g.slug));
+
+/** The core dark romance tropes, one line each, with the matching /best guide and trope tag where they exist. */
+const GROUPS: { heading: string; items: { name: string; def: string; guide?: string; tag?: string }[] }[] = [
+  { heading: 'Obsession and pursuit', items: [
+    { name: 'Stalker romance', def: 'He watches her long before she knows he exists, and the story makes that obsession the engine of the romance.', guide: 'stalker-romance-books', tag: 'stalker' },
+    { name: 'Masked man', def: 'A stalker or hunter who hides his face, so she meets the danger before she ever meets the man.', guide: 'stalker-romance-books', tag: 'masked man' },
+    { name: 'Obsessive or possessive hero', def: 'A hero whose love has no off switch: jealous, territorial and fixated on one person.', tag: 'obsessive hero' },
+    { name: 'Touch her and die', def: 'Anyone who hurts the heroine, or just touches her, answers to a hero who is willing to kill for her.', guide: 'touch-her-and-die-books', tag: 'touch her and die' },
+    { name: 'Serial killer romance', def: 'One or both leads kill for a living or for fun, and the romance happens anyway.', guide: 'serial-killer-romance-books', tag: 'serial killer' },
+  ] },
+  { heading: 'Power, captivity and bargains', items: [
+    { name: 'Captive / kidnapping', def: 'She is taken, held or traded, and the relationship grows inside that imbalance of power.', guide: 'dark-mafia-romance-books', tag: 'captive' },
+    { name: 'Mafia, Bratva and cartel', def: 'Organised crime families where marriages are deals, loyalty is life or death and the hero runs the business.', guide: 'dark-mafia-romance-books', tag: 'mafia' },
+    { name: 'Arranged or forced marriage', def: 'Two people are married for money, power or peace between families, often while they still hate each other.', guide: 'arranged-marriage-dark-romance', tag: 'arranged marriage' },
+    { name: 'Age gap', def: 'An older, more powerful hero and a younger heroine, often with a forbidden line between them.', guide: 'age-gap-dark-romance-books', tag: 'age gap' },
+    { name: 'Forbidden / taboo', def: 'The relationship breaks a rule: guardian, professor, best friend\'s father, priest or sworn enemy.', tag: 'forbidden' },
+    { name: 'Consensual non-consent (CNC)', def: 'Scenes where both characters have agreed beforehand to play out a lack of consent; common in primal and hunted plots.' },
+  ] },
+  { heading: 'Rivals, revenge and cruelty', items: [
+    { name: 'Bully romance', def: 'He torments her at school or college, and the book asks whether cruelty can turn into love.', guide: 'dark-bully-romance-books', tag: 'bully' },
+    { name: 'Enemies to lovers', def: 'They start out wanting to ruin each other, and the hate never fully goes away.', tag: 'enemies to lovers' },
+    { name: 'Revenge', def: 'One lead is out to destroy the other (or their family) for something done in the past.', tag: 'revenge' },
+    { name: 'Morally grey and morally black heroes', def: 'Heroes who do terrible things, with or without regret; morally black means no redemption arc.', tag: 'morally grey hero' },
+  ] },
+  { heading: 'Settings and creatures', items: [
+    { name: 'Dark academia and secret societies', def: 'Elite schools, hidden societies and rituals where privilege makes cruelty easy.', guide: 'dark-academia-romance-books', tag: 'dark academia' },
+    { name: 'Dark sports and hockey romance', def: 'Athletes, usually hockey players, who are as obsessive and violent off the ice as on it.', guide: 'dark-hockey-romance-books' },
+    { name: 'Monster and demon romance', def: 'The hero is not human: demons, creatures and things that live in the woods or under the bed.', guide: 'dark-monster-romance-books', tag: 'monster romance' },
+    { name: 'Vampire romance', def: 'Blood, immortality and hunger, with vampires who are predators first and lovers second.', guide: 'dark-vampire-romance-books', tag: 'vampire' },
+    { name: 'Villain retellings', def: 'Fairy tales and myths rewritten so the villain is the hero and gets the girl.', tag: 'villain retelling' },
+  ] },
+  { heading: 'Pairings and formats', items: [
+    { name: 'Why choose / reverse harem', def: 'She ends up with several men (or women) at once and never has to pick one.', guide: 'why-choose-dark-romance-books', tag: 'why choose' },
+    { name: 'Dark MM romance', def: 'Two men, with the same stalkers, mafia bosses and captors as anywhere else in the genre.', guide: 'dark-mm-romance-books', tag: 'mm' },
+    { name: 'Sapphic dark romance', def: 'Two women, from crime queens to vampire princesses and women who stalk.', guide: 'sapphic-dark-romance-books', tag: 'sapphic' },
+    { name: 'Dark rom-com', def: 'Murder, stalking or kidnapping played for laughs, with a real romance underneath.', tag: 'dark rom-com' },
+    { name: 'Standalones', def: 'Complete stories in one book, with no cliffhanger and no series to commit to.', guide: 'standalone-dark-romance-books' },
+    { name: 'Christmas dark romance', def: 'Holiday-set stalkers, Krampus and snowed-in captives for the season.', guide: 'christmas-dark-romance-books' },
+  ] },
+];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Dark romance tropes',
+  itemListElement: GROUPS.flatMap((g) => g.items).map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name })) };
 ---
-<Base title="Dark romance tropes: browse books by trope | Dark Romance Fan" description="Every dark romance trope on the site, from stalker and captive to mafia, bully and why choose, with the books tagged with each.">
-  <div class="wrap pagehead"><div class="eyebrow">Browse</div><h1>Dark romance by trope</h1>
-    <p class="lede">Pick a trope to see every book we've tagged with it, with reader ratings for spice and darkness.</p></div>
+<Base title="Dark Romance Tropes: The Full List, With Book Picks | Dark Romance Fan" description="Every major dark romance trope in one list: stalker, captive, mafia, bully, why choose, serial killer, age gap and more, each defined in a line with book picks." jsonLd={jsonLd}>
+  <div class="wrap pagehead"><div class="crumbs"><a href="/">Home</a> › Tropes</div><h1>Dark romance tropes: the full list</h1>
+    <p class="lede">Dark romance tropes are the recurring set-ups that make the genre dark: stalking, captivity, revenge, mafia marriages and heroes who kill for love. Here is every major one in a line, with a link to our best books for each.</p></div>
+  <section class="wrap narrow">
+    {GROUPS.map((g) => (
+      <>
+        <h2>{g.heading}</h2>
+        <ul class="trope-defs">
+          {g.items.map((t) => (
+            <li>
+              <strong>{t.guide && liveGuides.has(t.guide) ? <a href={`/best/${t.guide}`}>{t.name}</a> : t.name}</strong>: {t.def}
+              {t.tag && tagCount.has(t.tag) && <> <a class="meta" href={tropeHref(t.tag)}>All {t.tag} books ({tagCount.get(t.tag)})</a></>}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
   <section class="wrap">
+    <h2>Browse every trope tag</h2>
     <ul class="tags trope-index">
       {tropes.map((t) => <li><a class="tag" href={tropeHref(t.trope)}>{t.trope}<b>{t.n}</b></a></li>)}
     </ul>
-    <p class="meta">Looking for something specific? <a href="/search">Search by title or author</a>.</p>
+    <p class="meta">New to the genre? Start with <a href="/what-is-dark-romance">what dark romance is</a>, or <a href="/search">search by title or author</a>.</p>
   </section>
   <Signup source="tropes" />
 </Base>

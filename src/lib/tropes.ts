@@ -7,4 +7,4 @@ export const TROPE_ALIASES: Record<string, string> = {
   'masked-hero': 'masked-man', 'morally-grey': 'morally-grey-hero', 'obsession': 'obsessive-hero', 'serial-killer-hero': 'serial-killer',
 };
 /** Trope pages with fewer books than this are kept out of search results until they grow. */
-export const MIN_TROPE_BOOKS = 3;
+export const MIN_TROPE_BOOKS = 8;
