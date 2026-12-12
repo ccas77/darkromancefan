@@ -47,13 +47,18 @@ export async function importGuides(run: Run) {
 export async function saveGuide(run: Run, id: number, g: any) {
   await run(`UPDATE guides SET title=$2, h1=$3, description=$4, intro=$5, faq=$6, related_trope=$7, keywords=$8, status='published', updated_at=now() WHERE id=$1`,
     [id, g.title, g.h1, g.description, g.intro ?? '', JSON.stringify(g.faq ?? []), g.related_trope ?? null, g.keywords ?? []]);
+  // Keep per-item click history across replacements (matched by title).
+  const oldItems: any[] = await run(`SELECT id, title FROM guide_items WHERE guide_id=$1`, [id]);
+  const oldByTitle = new Map<string, number>(oldItems.map((o: any) => [String(o.title).trim().toLowerCase(), o.id]));
   await run(`DELETE FROM guide_items WHERE guide_id=$1`, [id]);
   let pos = 0;
   for (const sec of g.sections) for (const r of sec.recs) {
     const [lb] = r.linked_slug ? await run(`SELECT id FROM books WHERE slug=$1 AND deleted_at IS NULL`, [r.linked_slug]) : [];
-    await run(`INSERT INTO guide_items (guide_id, section, section_note, position, title, author, reason, linked_book_id, asin, isbn, cover_url)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+    const [ni]: any[] = await run(`INSERT INTO guide_items (guide_id, section, section_note, position, title, author, reason, linked_book_id, asin, isbn, cover_url)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
       [id, sec.heading, sec.note ?? '', pos++, r.title, r.author, r.reason, lb?.id ?? null, r.asin ?? null, r.isbn ?? null, r.cover_url ?? null]);
+    const key = String(r.title).trim().toLowerCase(), oldId = oldByTitle.get(key);
+    if (oldId && ni) { await run(`UPDATE clicks SET guide_item_id=$2 WHERE guide_item_id=$1`, [oldId, ni.id]); oldByTitle.delete(key); }
   }
   return pos;
 }

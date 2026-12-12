@@ -197,6 +197,9 @@ export function buildServer() {
     const b = await one(`SELECT id, title FROM books WHERE slug=$1 AND deleted_at IS NULL`, [slug]);
     if (!b) throw new PolicyError('Book not found');
     const before = await one(`SELECT count(*)::int AS n FROM book_recs WHERE book_id=$1`, [b.id]);
+    // Keep per-rec click history: remember old rec ids by title, then point their clicks at the new rows.
+    const oldRecs = await q<{ id: number; title: string }>(`SELECT id, title FROM book_recs WHERE book_id=$1`, [b.id]);
+    const oldByTitle = new Map(oldRecs.map((o) => [o.title.trim().toLowerCase(), o.id]));
     await q(`DELETE FROM book_recs WHERE book_id=$1`, [b.id]);
     let pos = 0; const unlinked: string[] = [];
     for (const sec of sections) for (const r of sec.recs) {
@@ -205,9 +208,11 @@ export function buildServer() {
         const lb = await one(`SELECT id FROM books WHERE slug=$1 AND deleted_at IS NULL`, [r.linked_slug]);
         if (lb) linked = lb.id; else unlinked.push(r.linked_slug);
       }
-      await q(`INSERT INTO book_recs (book_id, section, section_note, position, title, author, reason, linked_book_id, asin, isbn, cover_url)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      const [nr] = await q<{ id: number }>(`INSERT INTO book_recs (book_id, section, section_note, position, title, author, reason, linked_book_id, asin, isbn, cover_url)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
         [b.id, sec.heading, sec.note ?? '', pos++, r.title, r.author, r.reason, linked, r.asin ?? null, r.isbn ?? null, r.cover_url ?? null]);
+      const oldId = oldByTitle.get(String(r.title).trim().toLowerCase());
+      if (oldId && nr) { await q(`UPDATE clicks SET rec_id=$2 WHERE rec_id=$1`, [oldId, nr.id]); oldByTitle.delete(String(r.title).trim().toLowerCase()); }
     }
     if (intro !== undefined) await q(`UPDATE books SET recs_intro=$2, updated_at=now() WHERE id=$1`, [b.id, intro]);
     await audit(ACTOR, 'set_book_recs', `book:${b.id}`, { before: before?.n ?? 0, after: pos, sections: sections.map((x: any) => x.heading) });
