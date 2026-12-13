@@ -147,8 +147,15 @@ export function buildServer() {
       [slug, a.title, a.author, a.series ?? null, a.blurb, a.tropes.map((t: string) => t.toLowerCase()), note, a.isbn ?? null, a.asin ?? null, a.cover_url ?? null, a.year ?? null]);
     await q(`UPDATE books SET status='published', updated_at=now() WHERE id=$1`, [b!.id]);
     await audit(ACTOR, 'publish_book', `book:${b!.id}`, `${a.title} by ${a.author}`);
+    // Link this new page from every "books like" section and guide that already recommends it (same title and author, not yet linked).
+    const recLinks = await q<{ slug: string }>(`UPDATE book_recs r SET linked_book_id=$1 FROM books host
+      WHERE host.id=r.book_id AND r.linked_book_id IS NULL AND r.book_id<>$1 AND lower(trim(r.title))=lower(trim($2)) AND lower(trim(r.author))=lower(trim($3)) RETURNING host.slug`, [b!.id, a.title, a.author]);
+    const guideLinks = await q<{ slug: string }>(`UPDATE guide_items i SET linked_book_id=$1 FROM guides g
+      WHERE g.id=i.guide_id AND i.linked_book_id IS NULL AND lower(trim(i.title))=lower(trim($2)) AND lower(trim(i.author))=lower(trim($3)) RETURNING g.slug`, [b!.id, a.title, a.author]);
+    const linkedFrom = [...recLinks.map((r) => `/books/${r.slug}`), ...guideLinks.map((g) => `/best/${g.slug}`)];
+    if (linkedFrom.length) await audit(ACTOR, 'autolink_book', `book:${b!.id}`, { linked_from: linkedFrom });
     await pingIndexNow([`/books/${b!.slug}`]);
-    return `Book "${a.title}" is live at /books/${b!.slug}.`;
+    return `Book "${a.title}" is live at /books/${b!.slug}.` + (linkedFrom.length ? ` Linked from ${linkedFrom.length} existing recommendation(s): ${linkedFrom.join(', ')}.` : ' No existing recommendations matched its title and author; set linked_slug by hand where it is recommended.');
   }));
 
   s.registerTool('update_book', {
