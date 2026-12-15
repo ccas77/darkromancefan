@@ -44,7 +44,30 @@ export async function importGuides(run: Run) {
 }
 
 /** Replace a guide's fields and items. Shared by the importer and the connector. */
+/** Owner's pinned picks: always the first book on that guide, whoever edits the guide later. */
+export const GUIDE_PINS: Record<string, { title: string; author: string }> = {
+  'teacher-student-romance-books': { title: 'Wicked Lessons', author: 'Siggy Shade' },
+};
+
+/** Move a pinned book (and its section) to the top of the guide. Only reorders; never adds or removes books. */
+export function applyPin(slug: string, g: any) {
+  const pin = GUIDE_PINS[slug];
+  if (!pin || !Array.isArray(g.sections)) return g;
+  const norm = (x: string) => (x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const si = g.sections.findIndex((sec: any) => sec.recs?.some((r: any) => norm(r.title) === norm(pin.title)));
+  if (si < 0) return g;
+  const sections = [...g.sections];
+  const [sec] = sections.splice(si, 1);
+  const ri = sec.recs.findIndex((r: any) => norm(r.title) === norm(pin.title));
+  const recs = [...sec.recs];
+  const [rec] = recs.splice(ri, 1);
+  sections.unshift({ ...sec, recs: [rec, ...recs] });
+  return { ...g, sections };
+}
+
 export async function saveGuide(run: Run, id: number, g: any) {
+  const [srow] = await run(`SELECT slug FROM guides WHERE id=$1`, [id]);
+  if (srow?.slug) g = applyPin(srow.slug, g);
   await run(`UPDATE guides SET title=$2, h1=$3, description=$4, intro=$5, faq=$6, related_trope=$7, keywords=$8, status='published', updated_at=now() WHERE id=$1`,
     [id, g.title, g.h1, g.description, g.intro ?? '', JSON.stringify(g.faq ?? []), g.related_trope ?? null, g.keywords ?? []]);
   // Keep per-item click history across replacements (matched by title).
