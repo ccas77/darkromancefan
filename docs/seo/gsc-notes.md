@@ -2,6 +2,10 @@
 
 Replaced every Friday by the weekly SEO review. Latest: **Fri 11 Dec 2026**.
 
+## Owner's request, 15 Dec 2026: teacher/student guide NEXT
+
+Build /best/teacher-student-romance-books as the next guide (keyword map row 24b), ahead of every other cluster. Volumes (Google US, 15 Dec): teacher student / professor student / student teacher romance books 590/mo, student teacher romance 140, professor romance books 90, teacher romance books 70 - bigger than any open cluster. Title should lead with "Teacher Student Romance Books" and mention professors. Sections: dark professor/student; college professor (adult students only); forbidden teacher/student age gap; dark academia professor; MM professor/student; coach, tutor and guardian-teacher variants; less dark/spicy picks. All students must be adults (18+, college or later): never a minor, no high-school student/teacher. Reuse books already on the site where they fit (Teach Me by Dina Hawthorn, Gothikana, Nocticadia, An Education in Malice) and link the guide from the age gap and dark academia guides.
+
 ## Steer for the daily session (from 11 Dec review)
 
 1. **Keep the pace: one /best guide and one "books like" page a day.** Indexing pause rule checked: NOT triggered. Of the ~50 pages live by 30 Nov, about 20 are still not indexed (~40%), and almost all of those are /tropes pages. Guides and book pages are getting indexed within days.
