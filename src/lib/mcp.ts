@@ -58,7 +58,7 @@ export function buildServer() {
       (SELECT count(*)::int FROM approvals WHERE status='pending') AS waiting_for_owner,
       (SELECT count(*)::int FROM signups) AS subscribers_via_site,
       (SELECT count(*)::int FROM comments WHERE status='approved') AS live_comments,
-      (SELECT count(*)::int FROM clicks WHERE created_at > now()-interval '7 days') AS buy_clicks_7d`);
+      (SELECT count(*)::int FROM clicks WHERE quality='real' AND created_at > now()-interval '7 days') AS buy_clicks_7d`);
     return { ...r, newsletter_provider: PROVIDER, newsletter_connected: newsletterConfigured(),
       unsynced_signups: (await one(`SELECT count(*)::int AS n FROM signups WHERE NOT synced`))!.n, rules: POLICY };
   }));
@@ -435,7 +435,7 @@ export function buildServer() {
     const p = [days];
     const iv = `now() - ($1 || ' days')::interval`;
     const [clicks, signups, activity, revenue] = await Promise.all([
-      q(`SELECT b.title, c.store, count(*)::int AS clicks FROM clicks c JOIN books b ON b.id=c.book_id WHERE c.created_at > ${iv} GROUP BY b.title, c.store ORDER BY clicks DESC LIMIT 20`, p),
+      q(`SELECT b.title, c.store, count(*)::int AS clicks FROM clicks c JOIN books b ON b.id=c.book_id WHERE c.quality='real' AND c.created_at > ${iv} GROUP BY b.title, c.store ORDER BY clicks DESC LIMIT 20`, p),
       q(`SELECT source, count(*)::int AS n, sum(CASE WHEN synced THEN 1 ELSE 0 END)::int AS synced_to_newsletter FROM signups WHERE created_at > ${iv} GROUP BY source ORDER BY n DESC`, p),
       one(`SELECT (SELECT count(*)::int FROM comments WHERE status='approved' AND created_at > ${iv}) AS comments,
                   (SELECT count(*)::int FROM ratings WHERE created_at > ${iv}) AS ratings,
@@ -450,7 +450,7 @@ export function buildServer() {
       q(`SELECT left(ua,120) AS ua, count(*)::int AS n FROM clicks WHERE quality='suspect' AND created_at > ${iv} GROUP BY 1 ORDER BY n DESC LIMIT 10`, p),
     ]);
     return { days, buy_clicks: clicks, click_quality: { by_quality: quality, by_referrer: byRef, by_country: byCountry, top_suspect_user_agents: suspectUa,
-        how_to_read: "'real' = clicked from one of our pages; 'suspect' = arrived at /go/ without coming from our site (usually bots or link scanners). Guide clicks are counted here but not in buy_clicks." },
+        how_to_read: "buy_clicks counts only 'real' clicks (since 17 Dec 2026; clicks before then were mostly bots and are excluded). 'real' = clicked from one of our pages; 'suspect' = arrived at /go/ without coming from our site (usually bots or link scanners). Guide clicks are counted here but not in buy_clicks." },
       signups, reader_activity: activity, promo_revenue: revenue,
       note: 'Page views are in Vercel Web Analytics; affiliate earnings are in the Amazon and Bookshop dashboards.' };
   }));
