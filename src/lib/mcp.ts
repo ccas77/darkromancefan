@@ -9,6 +9,7 @@ import { newsletterConfigured, createDraft, updateDraft, subscribe, PROVIDER } f
 import { slugify } from './util';
 import { saveGuide } from './recs-import';
 import { pingIndexNow } from './indexnow';
+import { creatorsConfigured, getItems, searchItems } from './amazon-creators';
 
 const ACTOR = 'claude';
 const ok = (data: any) => ({ content: [{ type: 'text' as const, text: typeof data === 'string' ? data : JSON.stringify(data, null, 2) }] });
@@ -428,6 +429,19 @@ export function buildServer() {
   }));
 
   // ---------- Reporting ----------
+  s.registerTool('amazon_lookup', {
+    description: 'Amazon Creators API (US store, read only). mode "status" shows whether credentials are set (never their values); "search" finds books by keywords (title + author) and returns ASINs, titles, authors, formats and ISBNs; "items" returns details for up to 10 ASINs. Use it to fill book asin fields with the exact Kindle or print edition. Amazon may refuse calls until the account has 10 qualifying sales in 30 days.',
+    inputSchema: { mode: z.enum(['status', 'search', 'items']), keywords: z.string().max(200).optional(), asins: z.array(z.string().regex(/^[A-Z0-9]{10}$/)).max(10).optional() },
+  }, wrap(async ({ mode, keywords, asins }: any) => {
+    const cfg = creatorsConfigured();
+    if (mode === 'status') return { configured: cfg };
+    if (!cfg.id || !cfg.secret || !cfg.version) return { error: 'Creators API credentials are not all set in Vercel', configured: cfg };
+    try {
+      if (mode === 'search') return await searchItems(keywords || '');
+      return await getItems(asins || []);
+    } catch (e: any) { return { error: String(e?.message || e).slice(0, 500) }; }
+  }));
+
   s.registerTool('get_stats', {
     description: 'Traffic-side numbers for a period: buy-link clicks by book and store, new ratings and comments, sign-ups by source, and promo revenue.',
     inputSchema: { days: z.number().int().min(1).max(365).default(7) },
