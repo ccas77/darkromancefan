@@ -12,7 +12,24 @@ export function storeUrl(book: { title: string; author: string; isbn?: string | 
     return `https://bookshop.org/search?keywords=${kw}`;
   }
   const tag = encodeURIComponent(env('AMAZON_TAG') || AMAZON_US_TAG);
-  return book.asin
-    ? `https://www.amazon.com/dp/${book.asin}?tag=${tag}`
-    : `https://www.amazon.com/s?k=${kw}&i=stripbooks&tag=${tag}`;
+  if (book.asin) return `https://www.amazon.com/dp/${book.asin}?tag=${tag}`;
+  // A print book's ASIN is its ISBN-10, so a checked ISBN takes readers straight to the book page.
+  const isbn10 = toIsbn10(book.isbn);
+  if (isbn10) return `https://www.amazon.com/dp/${isbn10}?tag=${tag}`;
+  // 979 ISBNs have no ISBN-10: an ISBN search still lands on that exact book.
+  const isbn = (book.isbn || '').replace(/[^0-9X]/gi, '');
+  if (isbn.length === 13) return `https://www.amazon.com/s?k=${isbn}&i=stripbooks&tag=${tag}`;
+  return `https://www.amazon.com/s?k=${kw}&i=stripbooks&tag=${tag}`;
+}
+
+/** ISBN-10 for a 10-digit ISBN or a 978 ISBN-13; null otherwise. */
+export function toIsbn10(raw?: string | null): string | null {
+  const d = (raw || '').replace(/[^0-9X]/gi, '').toUpperCase();
+  if (d.length === 10) return d;
+  if (d.length !== 13 || !d.startsWith('978')) return null;
+  const core = d.slice(3, 12);
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += (10 - i) * Number(core[i]);
+  const c = (11 - (sum % 11)) % 11;
+  return core + (c === 10 ? 'X' : String(c));
 }
