@@ -19,7 +19,7 @@ export function creatorsConfigured() {
 
 async function token(): Promise<string> {
   if (cached && cached.until > Date.now()) return cached.token;
-  const version = env('AMAZON_CREATORS_VERSION').trim();
+  const version = env('AMAZON_CREATORS_VERSION').trim().replace(/^v/i, '');
   const url = TOKEN_URL[version];
   if (!url) throw new Error(`Unsupported credential version "${version}" (expected 3.1, 3.2 or 3.3)`);
   const res = await fetch(url, {
