@@ -9,7 +9,7 @@ const TOKEN_URL: Record<string, string> = {
 };
 const API = 'https://creatorsapi.amazon/catalog/v1';
 const MARKETPLACE = 'www.amazon.com';
-const TAG = 'webref0f-20';
+const TAG = 'darkromfan-20';
 
 let cached: { token: string; until: number } | null = null;
 
