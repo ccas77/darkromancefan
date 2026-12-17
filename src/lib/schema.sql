@@ -252,3 +252,9 @@ UPDATE books SET tropes = ARRAY(SELECT DISTINCT CASE t
 -- Search Console steer 10 Dec 2026: sharper titles for guides ranking on page one or two
 UPDATE guides SET title='Dark Hockey Romance Books: 25 Obsessed Hockey Heroes for 2026', description='Brutal Obsession, Beautiful Venom and 23 more dark hockey romance books: stalker captains, bully hockey gods, why choose and MM picks beyond BookTok.' WHERE slug='dark-hockey-romance-books' AND title='Dark Hockey Romance Books: 25 Picks Plus Dark Sports Romance';
 UPDATE guides SET title='Christmas Dark Romance Books 2026: 23 Twisted Holiday Reads', description='Christmas dark romance books for 2026: stalker Santas, serial killers under the mistletoe, Krampus monster romance, MM and Bratva. 23 spicy holiday reads.' WHERE slug='christmas-dark-romance-books' AND title='Christmas Dark Romance Books: 23 Picks for a Twisted Holiday';
+
+-- Click quality (17 Dec 2026): who is clicking buy links, to separate readers from bots
+ALTER TABLE clicks ADD COLUMN IF NOT EXISTS quality TEXT;
+ALTER TABLE clicks ADD COLUMN IF NOT EXISTS ua TEXT;
+ALTER TABLE clicks ADD COLUMN IF NOT EXISTS referer TEXT;
+ALTER TABLE clicks ADD COLUMN IF NOT EXISTS country TEXT;

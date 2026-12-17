@@ -443,7 +443,15 @@ export function buildServer() {
                   (SELECT count(*)::int FROM suggestions WHERE created_at > ${iv}) AS suggestions`, p),
       q(`SELECT package, currency, count(*)::int AS bookings, sum(amount_cents)::int AS cents FROM promo_bookings WHERE created_at > ${iv} GROUP BY package, currency`, p),
     ]);
-    return { days, buy_clicks: clicks, signups, reader_activity: activity, promo_revenue: revenue,
+    const [quality, byRef, byCountry, suspectUa] = await Promise.all([
+      q(`SELECT coalesce(quality,'not recorded (before 17 Dec)') AS quality, count(*)::int AS n FROM clicks WHERE created_at > ${iv} GROUP BY 1 ORDER BY n DESC`, p),
+      q(`SELECT coalesce(nullif(referer,''),'(none)') AS referer, count(*)::int AS n FROM clicks WHERE quality IS NOT NULL AND created_at > ${iv} GROUP BY 1 ORDER BY n DESC LIMIT 10`, p),
+      q(`SELECT coalesce(nullif(country,''),'?') AS country, quality, count(*)::int AS n FROM clicks WHERE quality IS NOT NULL AND created_at > ${iv} GROUP BY 1,2 ORDER BY n DESC LIMIT 15`, p),
+      q(`SELECT left(ua,120) AS ua, count(*)::int AS n FROM clicks WHERE quality='suspect' AND created_at > ${iv} GROUP BY 1 ORDER BY n DESC LIMIT 10`, p),
+    ]);
+    return { days, buy_clicks: clicks, click_quality: { by_quality: quality, by_referrer: byRef, by_country: byCountry, top_suspect_user_agents: suspectUa,
+        how_to_read: "'real' = clicked from one of our pages; 'suspect' = arrived at /go/ without coming from our site (usually bots or link scanners). Guide clicks are counted here but not in buy_clicks." },
+      signups, reader_activity: activity, promo_revenue: revenue,
       note: 'Page views are in Vercel Web Analytics; affiliate earnings are in the Amazon and Bookshop dashboards.' };
   }));
 
