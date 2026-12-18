@@ -17,7 +17,7 @@ Replaced every Friday by the weekly SEO review. Latest: **Fri 18 Dec 2026**.
    - /best/dark-bully-romance-books (21.9), /best/serial-killer-romance-books (19.3), /best/standalone-dark-romance-books (18.2), /best/sapphic-dark-romance-books (15.8, was 59), /best/dark-mm-romance-books (14.5, was 27): add links from new related pages; no title changes.
 7. **Don't touch titles of pages on page 1:** age gap, dark hockey, touch her and die, arranged marriage, priest, psychological thriller, werewolf, stalker. Adding books and links is fine.
 8. **/what-is-dark-romance:** moved from 47 to 33 since the 10 Dec rewrite. Leave it until the 25 Dec review.
-9. **Trope tag pages:** no indexing requests for /tropes/*. Only the /tropes hub is worth requesting (still not on Google; requested this morning). /books/always-watching and /books/the-pucking-wrong-number have been requested daily since 11-12 Dec without being crawled: stop re-requesting them, and link each from 2-3 strong guides instead (stalker, dark hockey).
+9. **Trope tag pages:** no indexing requests for /tropes/*. Only the /tropes hub is worth requesting (still not on Google; requested this morning). /books/always-watching and /books/the-pucking-wrong-number have been requested daily since 11-12 Dec without being crawled: stop re-requesting them. Both are already linked from the stalker guide and 9+ other pages, so give Google time after today's sitemap read; next check 25 Dec.
 
 ## Done in this review
 
