@@ -1,51 +1,52 @@
 # Weekly Search Console notes
 
-Replaced every Friday by the weekly SEO review. Latest: **Fri 11 Dec 2026**.
+Replaced every Friday by the weekly SEO review. Latest: **Fri 18 Dec 2026**.
 
-## Owner's request, 15 Dec 2026: teacher/student guide NEXT
+## Steer for the daily session
 
-Build /best/teacher-student-romance-books as the next guide (keyword map row 24b), ahead of every other cluster. Volumes (Google US, 15 Dec): teacher student / professor student / student teacher romance books 590/mo, student teacher romance 140, professor romance books 90, teacher romance books 70 - bigger than any open cluster. Title should lead with "Teacher Student Romance Books" and mention professors. Sections: dark professor/student; college professor (adult students only); forbidden teacher/student age gap; dark academia professor; MM professor/student; coach, tutor and guardian-teacher variants; less dark/spicy picks. All students must be adults (18+, college or later): never a minor, no high-school student/teacher. Reuse books already on the site where they fit (Teach Me by Dina Hawthorn, Gothikana, Nocticadia, An Education in Malice) and link the guide from the age gap and dark academia guides.
-
-**Owner's must-feature pick: Wicked Lessons by Siggy Shade.** Make it the FIRST book in the guide's first section, name it in the intro's opening recommendation, and mention it in the "best teacher student romance books" FAQ answer. Also create its own book page (create_book) and use linked_slug. Facts checked 15 Dec (Goodreads, romance.io, StoryGraph): standalone, published 14 June 2022; university student Phoenix propositions a man she meets in a fetish shop, hoping for a sugar daddy, and he turns out to be her new professor, Marius Segul, who has secrets that could get him fired or killed; dual POV; mafia, BDSM, age gap, forbidden professor/student, very explicit (romance.io spice 5/5). Get the English-edition cover from Goodreads (book 61318948) and look at it before using it.
-
-## Steer for the daily session (from 11 Dec review)
-
-1. **Keep the pace: one /best guide and one "books like" page a day.** Indexing pause rule checked: NOT triggered. Of the ~50 pages live by 30 Nov, about 20 are still not indexed (~40%), and almost all of those are /tropes pages. Guides and book pages are getting indexed within days.
-2. **Stop spending effort or indexing quota on /tropes/* pages.** 16 of the 20 "Discovered - currently not indexed" URLs are trope pages (e.g. /tropes/mafia, /tropes/stalker, /tropes/dark-academia: "URL is unknown to Google"). They are thin (/tropes/mafia lists 4 books, ~400 words) and their titles ("Mafia Romance Books") compete with our own /best guides. Fix in code, one change: add `noindex, follow` to any trope page with fewer than 8 books and drop those from sitemap.xml; keep them in site navigation. Trope pages with 8+ books stay indexable.
-3. **New cluster to do next: "dark romance tropes" (hub page).** Google already shows us for "dark romance trope", "dark romance tropes", "dark romance tropes list for adults", "trope dark romance", "dark academia book tropes" (12 impressions this week, position ~65-80, no page targets it). Turn /tropes into a proper "Dark romance tropes: the full list" page: title starting "Dark Romance Tropes", a 2-3 sentence intro, one line defining each trope and a link to the matching /best guide where there is one. Then continue keyword-map order (werewolf/shifter next).
-4. **Pages ranking 5-20 ("nearly there"): protect and feed them.**
-   - /best/dark-hockey-romance-books: position 6.6, 81 impressions, our first Google click. Don't change its title again for 2 weeks (changed 10 Dec). Link to it from every new sports/stalker/bully-adjacent page.
-   - /best/why-choose-dark-romance-books: position 18 overall, 1-9 for "why choose dark romance books" / "best why choose dark romance". Add a "books like Den of Vipers" line in its intro linking /books/den-of-vipers.
-   - /books/god-of-malice (19.6), /books/captive-in-the-underworld (21), /books/corrupt (11.5), /books/the-maddest-obsession (10), /books/the-wicked-and-the-willing (14.7), /books/twist-me (9): when there is no new cluster book, improve these first (fuller "What is X about?" answer, specific tropes, books-like section if missing).
-5. **Christmas guide is time-critical.** /best/christmas-dark-romance-books sits at position 23 (20 impressions) with two weeks left. Until 25 Dec, link it from the homepage and from at least 3 guides (stalker, monster, dark MM). Add 2-3 more checked Christmas books if you find good ones. After 26 Dec leave it alone until next November.
-6. **Dark academia vampire.** "dark academia vampire book" (9 impressions, position 45) lands on /best/dark-vampire-romance-books, whose dark academia section has only 2 books. Add 3-4 checked dark academia vampire books to that section.
-7. **What's still not working:** /what-is-dark-romance gets the most impressions (110) but sits at position 47; "dark romance" itself is position 34. Don't rewrite it again yet (changed 10 Dec); give Google 2 weeks. Book pages for big titles (Haunting Adeline 70, God of Fury 74, Credence 64) rank too low to matter; the long-tail /best guides are what's working.
+1. **Keep the pace: one /best guide and one "books like" section a day.** The pause rule is NOT triggered. Every /best guide older than a few days is on Google, and new guides now reach page 1 within about a week (age gap guide, published 11 Dec: position 7.1, 367 impressions). Nearly everything still unindexed is a /tropes/* tag page.
+2. **Answer "how spicy is it?" on book pages. Biggest gap this week.** About 35 different searches ask for a book's spice level, spicy chapters or age rating, e.g. "brutal prince spice level" (6 impressions, pos 10), "the kiss thief spice level" (4, pos 8.5), "the stolen heir spice level" (3, pos 7.7), "brutal vows spice level", "unhinged spice level", "is priest by sierra simone spicy". We rank 7-11 for most, with almost no clicks: our page titles promise "spice level" but the page shows only a dash, because there are no reader ratings yet.
+   - One code change: add an optional `spice_note` text field to books (schema, `create_book`, `update_book`) and show it under the blurb as a heading "How spicy is <title>?" with 1-2 sentences. Show nothing when it is empty.
+   - Fill it only from facts you have checked (e.g. the book's romance.io page), say whose rating it is, and never present it as our readers' rating. Don't list chapter numbers unless verified.
+   - Order: the-kiss-thief, brutal-prince, stolen-heir, brutal-vows, captive-in-the-dark, unhinged, priest, i-will-break-you, broken-whispers, born-darkly, twist-me, god-of-fury, scarred, the-ritual, an-education-in-malice. Every new book page gets one from the start.
+3. **"Books like" slot: do pages that already rank but have no books-like section, in this order:** the-kiss-thief (75 impressions, pos 11.2), there-are-no-saints (47, 9.6), brutal-prince (51, 13.1), brutal-vows (30, 8.9), sweet-temptation (30, 9.7), stolen-heir (28, 7.4), broken-whispers (27, 6.9), sick-boys (27, 21.0), born-darkly (25, 8.0), unhinged (25, 8.6). Proof it works: "books like (the) maddest obsession" is at position 10 (8 impressions) and "books like hooked" at 9.
+4. **Guide slot: enemies to lovers, then kidnapping/captive, then possessive** (rows 27-29, order unchanged). This week's searches don't favour one over another, so check Google Ads volumes before starting row 27 and swap them if the numbers say so.
+5. **Christmas guide, until 25 Dec only:** position 9.6 (was 23), 207 impressions, 3 clicks. Add one FAQ, "Are there short dark romance Christmas novellas?", answered from the novellas already on the page ("dark romance christmas novellas" is at position 10), and the keywords "holiday dark romance books" and "dark romance christmas novellas". Do it on the next run. Leave the page alone after 26 Dec.
+6. **Guides to strengthen when there is time (near page 1, or big topics stuck behind):**
+   - /best/dark-mafia-romance-books: 28.6, our weakest big guide and one of the shortest (18 books). Add 5-8 checked books and link it from the Kiss Thief, Brutal Prince, Brutal Vows, Sweet Temptation, Stolen Heir and Broken Whispers sections.
+   - /best/dark-bully-romance-books (21.9), /best/serial-killer-romance-books (19.3), /best/standalone-dark-romance-books (18.2), /best/sapphic-dark-romance-books (15.8, was 59), /best/dark-mm-romance-books (14.5, was 27): add links from new related pages; no title changes.
+7. **Don't touch titles of pages on page 1:** age gap, dark hockey, touch her and die, arranged marriage, priest, psychological thriller, werewolf, stalker. Adding books and links is fine.
+8. **/what-is-dark-romance:** moved from 47 to 33 since the 10 Dec rewrite. Leave it until the 25 Dec review.
+9. **Trope tag pages:** no indexing requests for /tropes/*. Only the /tropes hub is worth requesting (still not on Google; requested this morning). /books/always-watching and /books/the-pucking-wrong-number have been requested daily since 11-12 Dec without being crawled: stop re-requesting them, and link each from 2-3 strong guides instead (stalker, dark hockey).
 
 ## Done in this review
 
-- Sitemap resubmitted (Google had read it 8 Dec with 78 pages; live sitemap has 87). Now read 11 Dec, 87 discovered.
-- /best/sapphic-dark-romance-books: "dark sapphic erotica" is now our 3rd-biggest query (13 impressions, position 50), and the 10 Dec steer to say "spicy/explicit" wasn't done yet. Intro and description now say spicy/explicit, new FAQ "Are there spicy sapphic dark romance books?", keywords add "dark sapphic erotica", "explicit sapphic dark romance", "dark sapphic books".
-- Indexing requested: /books/captive-in-the-dark (unknown to Google), /best/sapphic-dark-romance-books (recrawl).
+- Sitemap resubmitted: Google had 89 of the 108 pages. Read again today, 108 discovered.
+- No indexing requests: this morning's run had already requested every important page not on Google (8 requests).
+- "Books like" order above added to keyword-map.md.
 
-## This week's data (Search Console, data to 9 Dec)
+## This week's data (Search Console, data to 16 Dec)
 
-| | Last 7 days | Last 28 days | Last week's review (4 Dec) |
+| | Last 7 days (10-16 Dec) | Last 28 days | Last week's review |
 |---|---|---|---|
-| Clicks | 2 | 2 | 0 |
-| Impressions | 548 | 562 | 14 |
-| Average position | 41.4 | 41.2 | 32.3 |
+| Clicks | 56 | 58 | 2 |
+| Impressions | 3,375 | 3,940 | 548 |
+| Click rate | 1.7% | 1.5% | 0.4% |
+| Average position | 12.8 | 16.8 | 41.4 |
 
-The site only has data from 26 Nov, so 7 and 28 days are nearly the same. Impressions are up ~40x; position "fell" only because we now appear for many more queries.
+Clicks rose every day: 2, 5, 6, 7, 9, 11, 16 (16 Dec: 1,113 impressions, position 8.3).
 
-- Clicks: /best/dark-hockey-romance-books 1, /best/dark-mm-romance-books 1.
-- Top queries: dark romance (38 imp, pos 34), dark hockey romance books (15, pos 9.9), dark sapphic erotica (13, pos 50), lords of pain (10, pos 38), dark academia vampire book (9, pos 45), hunting adeline synopsis (8, pos 70), dark romance trope (7, pos 76), dark academia queer erotica (6, pos 56), dark romance meaning (5, pos 64).
-- Nearly there (pos 4-20): dark romance hockey (4.3), dark romance hockey books (5.5), dark hockey romance (9), hockey dark romance books (12.5), why choose dark romance books (9), best why choose dark romance (1), mm dark romance (6), obsession dark romance (7), i will break you spice level (11), lianyu tan (20).
-- Top pages by impressions (28 days): /what-is-dark-romance 110 (pos 47), dark hockey guide 81 (6.6), sapphic guide 29 (59), dark MM guide 25 (27), /books/lords-of-pain 21 (39), Christmas guide 20 (23), stalker guide 20 (66), /books/haunting-adeline 20 (70), arranged marriage guide 17 (36), vampire guide 17 (47).
-- Indexing (report updated 7 Dec): 50 indexed, 24 not indexed. "Discovered - currently not indexed" 20: /books/bound-by-honor, /books/captive-in-the-dark, /books/the-sweetest-oblivion, /promote, /tropes and 15 /tropes/* pages. "Crawled - currently not indexed" 4: /books/deviant-king, /lists, /books/i-will-break-you, /best/standalone-dark-romance-books. Live inspection today: standalone guide, i-will-break-you, the-sweetest-oblivion, bound-by-honor are now on Google; captive-in-the-dark, /tropes/mafia, /tropes/stalker, /tropes/dark-academia are unknown to Google.
-- Sitemap: Success; resubmitted today (see above). Core Web Vitals: no data yet. HTTPS: 58 good, 0 bad. Breadcrumbs: 52 valid, 0 invalid. Manual actions and security issues: none.
+- Top pages (impressions, clicks, position): age gap 367/6/7.1, dark hockey 301/6/6.7, stalker 263/2/9.5, Christmas 207/3/9.6, what is dark romance 160/2/32.9, arranged marriage 135/6/8.4, touch her and die 127/5/6.3, Lords of Pain 123/0/10.2, sapphic 114/2/15.8, dark academia 114/1/11.2, priest 97/0/8.1, vampire 81/2/10.2, Kiss Thief 75/1/11.2, psychological thriller 64/0/7.8.
+- Top queries: lords of pain (82 impressions, pos 10.4), dark romance (42, 48), there are no saints (31, 10.7), dark hockey romance books (23, 6.5), dark sapphic erotica (22, 30), the kiss thief (16, 20), dark hockey romance (16, 6.9), christmas dark romance books (15, 11.2), age gap dark romance books older man (13, 7.8), age gap dark romance books (13, 8.0).
+- Nearly there (5-20): the age gap, hockey and Christmas queries above, plus stalker dark romance books (7.0), priest romance books (7.2), vampire dark romance books (7.8), sapphic dark romance books (7.6), forced marriage dark romance books (9.8), dark academia vampire book (18, was 45), standalone dark romance books (17).
+- Odd one-word queries ("more", "yes", "answer") and pasted prompts appear in the list. They look like follow-up questions to an AI search; ignore them.
+- Countries (clicks): US 16, India 3, Canada 3; the rest spread thinly.
+- Indexing (report dated 14 Dec): 72 indexed (was 50), 31 not.
+  - "Discovered - currently not indexed", 26: /tropes and 21 /tropes/* pages, /promote, /18-plus, /books/always-watching, /books/the-pucking-wrong-number.
+  - "Crawled - currently not indexed", 5: priest guide, priest, tormentor-mine, born-darkly, burning-heaven. This morning's live check found all five on Google, so the report is behind.
+- Core Web Vitals: not enough visitors for data yet. HTTPS 85 good, 0 bad. Breadcrumbs 79 valid, 0 invalid. Manual actions and security issues: none.
 
-## Site side (last 7 days)
+## Site side
 
-- 314 buy-link clicks (was 123). Top: Credence 27, Butcher & Blackbird 27, God of Malice 19, Lights Out 20 (incl. Bookshop), Den of Vipers 18, Punk 57 15, The Ritual 14, The Never King 14. Google sent 2 clicks, so this is still social/direct traffic.
-- Guide buy clicks (all time): dark vampire 19, standalone 3, all others 0.
-- No new sign-ups, comments or ratings.
+- Buy clicks counted as "real" since the 17 Dec bot filter: 139. But 109 of them come from Singapore, which isn't among our top search countries, so most are probably still bots. Don't steer by buy clicks yet. Older totals, including last week's 314, were mostly bots, and so probably are the all-time clicks per guide (Christmas 50, standalone 38, dark MM 31, bully 31, vampire 28).
+- 1 new newsletter sign-up from the homepage; no comments or ratings.

@@ -40,6 +40,24 @@ Work down this list. When a page is done, write DONE + date in the status column
 
 Rows 27-29 added 18 Dec by the daily session, after every original cluster was done. The SEO review can reorder or replace them.
 
+SEO review 18 Dec: order of rows 27-29 kept (no search data favours one yet); check Google Ads volumes before starting row 27.
+
+## "Books like" queue (SEO review 18 Dec)
+Book pages that already rank on Google but have no books-like section, best first. Write DONE + date when finished.
+
+| Order | Page | Impressions (7 days) | Position | Status |
+|---|---|---|---|---|
+| 1 | /books/the-kiss-thief | 75 | 11.2 |  |
+| 2 | /books/there-are-no-saints | 47 | 9.6 |  |
+| 3 | /books/brutal-prince | 51 | 13.1 |  |
+| 4 | /books/brutal-vows | 30 | 8.9 |  |
+| 5 | /books/sweet-temptation | 30 | 9.7 |  |
+| 6 | /books/stolen-heir | 28 | 7.4 |  |
+| 7 | /books/broken-whispers | 27 | 6.9 |  |
+| 8 | /books/sick-boys | 27 | 21.0 |  |
+| 9 | /books/born-darkly | 25 | 8.0 |  |
+| 10 | /books/unhinged | 25 | 8.6 |  |
+
 ## Long-tail modifiers worth a section heading on most guides
 with a happy ending · standalone · MM · sapphic · funny / dark rom-com · spicy · less dark · darker · with a strong FMC · he falls first · where he kidnaps her · where the villain gets the girl · with a virgin heroine · with a curvy FMC · with age gap · masked man · with a plot twist
 
