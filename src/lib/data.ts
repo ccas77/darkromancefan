@@ -2,7 +2,7 @@ import { q, one } from './db';
 
 export type Book = {
   id: number; slug: string; title: string; author: string; series: string | null; blurb: string;
-  tropes: string[]; content_note: string; isbn: string | null; asin: string | null; cover_url: string | null; year: number | null; status: string; featured: boolean;
+  tropes: string[]; content_note: string; spice_note: string | null; isbn: string | null; asin: string | null; cover_url: string | null; year: number | null; status: string; featured: boolean;
 };
 
 export const publishedLists = () =>

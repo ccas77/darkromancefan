@@ -134,6 +134,7 @@ export function buildServer() {
   const bookFields = {
     title: z.string().min(1).max(200), author: z.string().min(1).max(120), series: z.string().max(120).nullable().optional(),
     blurb: z.string().max(600), tropes: z.array(z.string().max(40)).max(12), content_note: z.string().max(600).optional(),
+    spice_note: z.string().max(500).nullable().optional().describe('1-2 sentences shown on the book page under "How spicy is <title>?". Only checked facts; say whose rating it is (e.g. "romance.io users rate it ..."), never present it as this site\'s reader rating. No chapter numbers unless verified. Every new book should have one.'),
     isbn: z.string().regex(/^\d{10}(\d{3})?$/).nullable().optional(), asin: z.string().regex(/^[A-Z0-9]{10}$/).nullable().optional(),
     cover_url: z.string().url().nullable().optional(), year: z.number().int().min(1900).max(2100).nullable().optional(),
   };
@@ -144,8 +145,8 @@ export function buildServer() {
   }, wrap(async (a: any) => {
     let slug = slugify(a.title); if (await one(`SELECT 1 FROM books WHERE slug=$1`, [slug])) slug = slugify(`${a.title} ${a.author}`);
     const note = a.content_note ?? '';
-    const b = await one(`INSERT INTO books (slug,title,author,series,blurb,tropes,content_note,isbn,asin,cover_url,year) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id, slug`,
-      [slug, a.title, a.author, a.series ?? null, a.blurb, a.tropes.map((t: string) => t.toLowerCase()), note, a.isbn ?? null, a.asin ?? null, a.cover_url ?? null, a.year ?? null]);
+    const b = await one(`INSERT INTO books (slug,title,author,series,blurb,tropes,content_note,isbn,asin,cover_url,year,spice_note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id, slug`,
+      [slug, a.title, a.author, a.series ?? null, a.blurb, a.tropes.map((t: string) => t.toLowerCase()), note, a.isbn ?? null, a.asin ?? null, a.cover_url ?? null, a.year ?? null, a.spice_note || null]);
     await q(`UPDATE books SET status='published', updated_at=now() WHERE id=$1`, [b!.id]);
     await audit(ACTOR, 'publish_book', `book:${b!.id}`, `${a.title} by ${a.author}`);
     // Link this new page from every "books like" section and guide that already recommends it (same title and author, not yet linked).
@@ -160,7 +161,7 @@ export function buildServer() {
   }));
 
   s.registerTool('update_book', {
-    description: 'Small edits to an existing book: typos, blurb, tropes, series, content note, ISBN/ASIN. Cannot change publish status. Content notes are only for specific, useful facts a dark romance reader would want (e.g. on-page SA, cheating, no HEA, cliffhanger); never generic disclaimers.',
+    description: 'Small edits to an existing book: typos, blurb, tropes, series, content note, spice note, ISBN/ASIN. Cannot change publish status. Content notes are only for specific, useful facts a dark romance reader would want (e.g. on-page SA, cheating, no HEA, cliffhanger); never generic disclaimers.',
     inputSchema: { slug: z.string(), changes: z.object(bookFields).partial() },
   }, wrap(async ({ slug, changes }: any) => {
     const b = await one(`SELECT * FROM books WHERE slug=$1 AND deleted_at IS NULL`, [slug]);

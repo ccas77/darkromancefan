@@ -48,6 +48,10 @@ if (!Astro.url.search) Astro.response.headers.set('Cache-Control', 'public, s-ma
         </div>
         <h2 style="font-size:1.05rem;margin:1.2rem 0 .3rem;letter-spacing:0">What is {book.title} about?</h2>
         <p style="font-size:1.08rem">{book.blurb}</p>
+        {book.spice_note && <>
+          <h2 id="spice" style="font-size:1.05rem;margin:1.2rem 0 .3rem;letter-spacing:0">How spicy is {book.title}?</h2>
+          <p>{book.spice_note}</p>
+        </>}
         <div class="buy">
           <a class="btn" href={`/go/${book.slug}?store=amazon`} rel="sponsored nofollow">Buy on Amazon</a>
           <a class="btn ghost" href={`/go/${book.slug}?store=bookshop`} rel="sponsored nofollow">Bookshop.org</a>
