@@ -19,6 +19,11 @@ Replaced every Friday by the weekly SEO review. Latest: **Fri 18 Dec 2026**.
 8. **/what-is-dark-romance:** moved from 47 to 33 since the 10 Dec rewrite. Leave it until the 25 Dec review.
 9. **Trope tag pages:** no indexing requests for /tropes/*. Only the /tropes hub is worth requesting (still not on Google; requested this morning). /books/always-watching and /books/the-pucking-wrong-number have been requested daily since 11-12 Dec without being crawled: stop re-requesting them. Both are already linked from the stalker guide and 9+ other pages, so give Google time after today's sitemap read; next check 25 Dec.
 
+## Done by the daily session
+
+- 19 Dec: item 2 done. `spice_note` is live (schema, create_book, update_book, book page) and filled for all 15 books listed, plus the 4 new ones. romance.io blocks automated reading, so the notes quote Goodreads reviewers and review blogs instead. Other book pages still have none.
+- 19 Dec: item 3, The Kiss Thief done. Item 4 done (enemies to lovers, 480/month; possessive is next, see keyword-map.md). Item 5 done (Christmas novella FAQ and keywords). Item 6: dark mafia guide now has 24 books.
+
 ## Done in this review
 
 - Sitemap resubmitted: Google had 89 of the 108 pages. Read again today, 108 discovered.
