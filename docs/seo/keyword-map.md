@@ -34,20 +34,22 @@ Work down this list. When a page is done, write DONE + date in the status column
 | 24b | Teacher/professor student romance | /best/teacher-student-romance-books | ~900 (teacher student / professor student / student teacher romance books 590 each, Google groups them; student teacher romance 140; professor romance books 90; teacher romance books 70) | teacher student romance books; professor student romance books; student teacher romance books; student teacher romance; professor romance books; teacher romance books; teacher student dark romance; professor student dark romance books; professor x student romance books; forbidden teacher student romance books; coach student romance; tutor romance | DONE 16 Dec (25 books: best dark professor/student with Wicked Lessons pinned first, dark academia professors, forbidden age gap, MM, sapphic, coach and tutor, less dark; all students adult, college or later; linked from the age gap and dark academia guides and the tropes hub; Books like Scarred recs same run) |
 | 25 | Dark fae / fantasy | /best/dark-fae-romance-books | 110 | dark fae romance books; dark fantasy romance books (49,500, very competitive) | DONE 17 Dec (28 books: best, fae kings and captives, enemies to lovers, reverse harem, MM, sapphic, less dark; linked from the tropes hub; new book pages Kiss the Villain, Pretty Monster, Let The Mask Fall; Books like Kiss the Villain recs same run) |
 | 26 | Villain romance / villain gets the girl | /best/villain-romance-books | 90 | villain romance books; villain gets the girl; dark romance books where the villain gets the girl | DONE 18 Dec (30 books: villain gets the girl, female villain, Disney villain retellings, villain husbands, fantasy, MM, funny; linked from the tropes hub, dark MM and arranged marriage guides; new book pages Like You Hate Me, Marrow, Twisted Pride, The Bad Guy; Books like Gothikana recs same run) |
-| 27 | Enemies to lovers dark romance | /best/enemies-to-lovers-dark-romance-books | not checked (126 suggestions in the autocomplete export, the biggest gap left) | enemies to lovers dark romance books; dark romance books with enemies to lovers tropes |  |
-| 28 | Captive / kidnapping dark romance (mafia guide only covers mafia kidnappings) | /best/kidnapping-dark-romance-books | not checked (54 suggestions) | dark romance where he kidnaps her; kidnapping dark romance books; captive dark romance books |  |
-| 29 | Possessive / obsessive heroes | /best/possessive-dark-romance-books | not checked (34 suggestions) | possessive dark romance books; obsessive hero dark romance |  |
+| 27 | Enemies to lovers dark romance | /best/enemies-to-lovers-dark-romance-books | 480 (checked 19 Dec; enemies to lovers romance books 18,100, very broad; mafia enemies to lovers books 70) | enemies to lovers dark romance books; dark romance books with enemies to lovers tropes | DONE 19 Dec (29 books: best, mafia, college, arranged marriage, fantasy, MM + sapphic, slow burn less dark; linked from the tropes hub, dark mafia and dark bully guides; new book pages Twisted, Ruthless People, The Predator, The Princess and the Evil Queen; Books like The Kiss Thief recs same run) |
+| 28 | Captive / kidnapping dark romance (mafia guide only covers mafia kidnappings) | /best/kidnapping-dark-romance-books | 50 (checked 19 Dec: captive romance books 50; kidnapping phrases show no volume) | dark romance where he kidnaps her; kidnapping dark romance books; captive dark romance books |  |
+| 29 | Possessive / obsessive heroes | /best/possessive-dark-romance-books | 340 (checked 19 Dec: possessive dark romance books 140, possessive romance books 110, obsessive romance books 90): do this BEFORE row 28 | possessive dark romance books; obsessive hero dark romance |  |
 
 Rows 27-29 added 18 Dec by the daily session, after every original cluster was done. The SEO review can reorder or replace them.
 
 SEO review 18 Dec: order of rows 27-29 kept (no search data favours one yet); check Google Ads volumes before starting row 27.
+
+Daily session 19 Dec: volumes checked (Google Ads, US). Next guide is row 29 (possessive, 340/month), then row 28 (kidnapping/captive, 50).
 
 ## "Books like" queue (SEO review 18 Dec)
 Book pages that already rank on Google but have no books-like section, best first. Write DONE + date when finished.
 
 | Order | Page | Impressions (7 days) | Position | Status |
 |---|---|---|---|---|
-| 1 | /books/the-kiss-thief | 75 | 11.2 |  |
+| 1 | /books/the-kiss-thief | 75 | 11.2 | DONE 19 Dec (16 books) |
 | 2 | /books/there-are-no-saints | 47 | 9.6 |  |
 | 3 | /books/brutal-prince | 51 | 13.1 |  |
 | 4 | /books/brutal-vows | 30 | 8.9 |  |
