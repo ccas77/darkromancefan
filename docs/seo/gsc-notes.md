@@ -23,6 +23,7 @@ Replaced every Friday by the weekly SEO review. Latest: **Fri 18 Dec 2026**.
 
 - 19 Dec: item 2 done. `spice_note` is live (schema, create_book, update_book, book page) and filled for all 15 books listed, plus the 4 new ones. romance.io blocks automated reading, so the notes quote Goodreads reviewers and review blogs instead. Other book pages still have none.
 - 19 Dec: item 3, The Kiss Thief done. Item 4 done (enemies to lovers, 480/month; possessive is next, see keyword-map.md). Item 5 done (Christmas novella FAQ and keywords). Item 6: dark mafia guide now has 24 books.
+- 20 Dec: item 3, There Are No Saints done (19 books). Item 4: possessive guide done (30 books); kidnapping/captive is the last row left in the keyword map. Buy buttons on linked recommendations now fall back to the book page's own ASIN/ISBN, so they no longer open a search.
 
 ## Done in this review
 
