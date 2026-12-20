@@ -20,7 +20,8 @@ export function pick(items: any[], title: string, author: string) {
     let score = 0;
     if (surnames.some((s) => people.includes(s))) score += 5; else return { it, score: -1 };
     const nt = norm(t);
-    if (nt.startsWith(want)) score += 4; else if (nt.includes(want)) score += 2; else return { it, score: -1 };
+    const base = norm(t.split(/[:(\[]/)[0]);
+    if (base === want) score += 6; else if (nt.startsWith(want)) score += 2; else if (nt.includes(want)) score += 1; else return { it, score: -1 };
     if (BAD.test(t)) score -= 6;
     if (/audio/i.test(binding)) score -= 6;
     if (langs && langs !== '""' && !/English/.test(langs)) score -= 6;
