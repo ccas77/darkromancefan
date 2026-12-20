@@ -3,7 +3,7 @@
 // with covers and Amazon links. Not in the sitemap, not linked anywhere, and search engines are told not to index it.
 import Base from '../../layouts/Base.astro';
 import { q } from '../../lib/db';
-import { compGroups, compKey, COMP_NO_MATCH } from '../../lib/comp';
+import { compGroups, compKey, COMP_NO_MATCH, COMP_COVER } from '../../lib/comp';
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 const rows = await q(`SELECT k, asin, image, status FROM comp_items`);
 const found = new Map(rows.filter((r: any) => !COMP_NO_MATCH.has(r.k)).map((r: any) => [r.k, r]));
@@ -24,7 +24,7 @@ const total = compGroups.reduce((n, g) => n + g.books.length, 0);
       <section id={`g${i}`} style="margin-bottom:2.5rem">
         <h2 style="font-size:1.3rem;border-bottom:1px solid #eee;padding-bottom:.3rem">{g.name} <span style="font-size:.8rem;color:#888;font-weight:normal">{g.type}</span></h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem">
-          {g.books.map((b) => { const r: any = found.get(compKey(b.title, b.author)); return (
+          {g.books.map((b) => { const k = compKey(b.title, b.author); const r0: any = found.get(k); const r: any = r0 && (k in COMP_COVER) ? { ...r0, image: COMP_COVER[k] } : r0; return (
             <a href={link(b, r)} target="_blank" rel="sponsored nofollow noopener" style="text-decoration:none;color:inherit">
               {r?.image
                 ? <img src={r.image} alt={`Cover of ${b.title} by ${b.author}`} loading="lazy" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.25)" />

@@ -5,6 +5,29 @@ import { searchItems } from './amazon-creators';
 export const compGroups = list as { name: string; type: string; comparesTo: string; books: { title: string; author: string }[] }[];
 /** Books whose Amazon match was the wrong edition: the page links them to an Amazon search instead. */
 export const COMP_NO_MATCH = new Set(['filthy|serena akeroyd', "arran's obsession|jolie vines"]);
+/** Flat covers in place of the 3D mockups and audiobook squares Amazon returned (owner, 20 Dec 2026). null = show the title card. */
+const C = 'https://www.darkromancefan.com/covers/books/';
+export const COMP_COVER: Record<string, string | null> = {
+  'ruthless creatures|j.t. geissinger': C + 'ruthless-creatures.jpg',
+  'vow of deception|rina kent': C + 'vow-of-deception.jpg',
+  'nero|s.j. tilly': 'https://m.media-amazon.com/images/I/' + '41tpkEIIBYL._SL500_.jpg',
+  'carnal urges|j.t. geissinger': 'https://m.media-amazon.com/images/I/' + '41JrACeuOTL._SL500_.jpg',
+  'brutal vows|j.t. geissinger': C + 'brutal-vows.jpg',
+  'pink ink|avina st. graves': C + 'pink-ink.jpg',
+  'pen pal|j.t. geissinger': 'https://m.media-amazon.com/images/I/41fSaVjwEiL._SL500_.jpg',
+  'gothikana|runyx': C + 'gothikana.jpg',
+  'enigma|runyx': C + 'enigma-runyx.jpg',
+  'chasing the wild|elliott rose': 'https://m.media-amazon.com/images/I/' + '51R+k9dbz2L._SL500_.jpg',
+  'one dark kiss|rebecca zanetti': 'https://m.media-amazon.com/images/I/' + '51i9lLEh2XL._SL500_.jpg',
+  'king|s.j. tilly': 'https://m.media-amazon.com/images/I/' + '41s9YsIBVfL._SL500_.jpg',
+  'dom|s.j. tilly': 'https://m.media-amazon.com/images/I/' + '412gOEVZGHL._SL500_.jpg',
+  'the kiss thief|l.j. shen': C + 'the-kiss-thief.jpg',
+  'hans|s.j. tilly': C + 'hans-sj-tilly.jpg',
+  'killing sarai|j.a. redmerski': C + 'killing-sarai.jpg',
+  'dirty hearts|khardine gray': 'https://m.media-amazon.com/images/I/41YW5qOJPwL._SL500_.jpg',
+  'bullet to the heart|lea griffith': null,
+  'private property|skye warren': null,
+};
 export const compKey = (t: string, a: string) => `${t}|${a}`.toLowerCase();
 
 const norm = (s: string) => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
