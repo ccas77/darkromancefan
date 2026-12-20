@@ -272,3 +272,4 @@ CREATE TABLE IF NOT EXISTS comp_items (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 UPDATE comp_items SET status=NULL WHERE k IN ('filthy|serena akeroyd','arran''s obsession|jolie vines','the auction (kings of ruin)|l. knight') AND updated_at < '2026-12-20 18:05:00+00';
+UPDATE comp_items SET asin=NULL, image=NULL, matched=NULL, status='not found' WHERE k IN ('filthy|serena akeroyd','arran''s obsession|jolie vines') AND status='found';
