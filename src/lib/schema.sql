@@ -259,3 +259,15 @@ ALTER TABLE clicks ADD COLUMN IF NOT EXISTS quality TEXT;
 ALTER TABLE clicks ADD COLUMN IF NOT EXISTS ua TEXT;
 ALTER TABLE clicks ADD COLUMN IF NOT EXISTS referer TEXT;
 ALTER TABLE clicks ADD COLUMN IF NOT EXISTS country TEXT;
+
+-- Comp list page (owner's request 20 Dec 2026): Amazon lookups for the private comp books page
+CREATE TABLE IF NOT EXISTS comp_items (
+  k TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  author TEXT NOT NULL,
+  asin TEXT,
+  image TEXT,
+  matched TEXT,
+  status TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

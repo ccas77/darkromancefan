@@ -1,0 +1,60 @@
+import list from '../data/comp-list.json';
+import { q } from './db';
+import { searchItems } from './amazon-creators';
+
+export const compGroups = list as { name: string; type: string; comparesTo: string; books: { title: string; author: string }[] }[];
+export const compKey = (t: string, a: string) => `${t}|${a}`.toLowerCase();
+
+const norm = (s: string) => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+const BAD = /(collection|box(ed)? set|books? set|\bset\b|series \d|bundle|spanish|portuguese|french|german|italian|edition\)|coloring|colouring|sticker|cookbook|journal|notebook|calendar)/i;
+
+/** Pick the single English edition of this exact book from a Creators API search. */
+export function pick(items: any[], title: string, author: string) {
+  const want = norm(title.replace(/\((mm)\)/i, '').replace(/ series| trilogy/i, ''));
+  const surnames = author.split(/ and |&|,/).map((p) => norm(p.trim().split(' ').pop() || '')).filter(Boolean);
+  const scored = (items || []).map((it: any) => {
+    const t = it.itemInfo?.title?.displayValue || '';
+    const people = (it.itemInfo?.byLineInfo?.contributors || []).map((c: any) => norm(c.name)).join(' ');
+    const binding = it.itemInfo?.classifications?.binding?.displayValue || '';
+    const langs = JSON.stringify(it.itemInfo?.contentInfo?.languages || '');
+    let score = 0;
+    if (surnames.some((s) => people.includes(s))) score += 5; else return { it, score: -1 };
+    const nt = norm(t);
+    if (nt.startsWith(want)) score += 4; else if (nt.includes(want)) score += 2; else return { it, score: -1 };
+    if (BAD.test(t)) score -= 6;
+    if (/audio/i.test(binding)) score -= 6;
+    if (langs && langs !== '""' && !/English/.test(langs)) score -= 6;
+    if (/Paperback/i.test(binding)) score += 2; else if (/Kindle/i.test(binding)) score += 1;
+    if (!it.images?.primary?.large?.url) score -= 3;
+    return { it, score };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+  return scored[0]?.it || null;
+}
+
+/** Look up up to `n` books that have no result yet, ~1 per second. */
+export async function fillComp(n: number, deadlineMs: number) {
+  const done = new Set((await q(`SELECT k FROM comp_items WHERE status IS NOT NULL`)).map((r: any) => r.k));
+  const todo: { title: string; author: string }[] = [];
+  const seen = new Set<string>();
+  for (const g of compGroups) for (const b of g.books) {
+    const k = compKey(b.title, b.author);
+    if (!done.has(k) && !seen.has(k)) { seen.add(k); todo.push(b); }
+  }
+  const out: any[] = [];
+  for (const b of todo.slice(0, n)) {
+    if (Date.now() > deadlineMs) break;
+    const k = compKey(b.title, b.author);
+    const kw = `${b.title.replace(/\((MM)\)/, '').replace(/ series| trilogy/i, '')} ${b.author.split(/ and /)[0]}`;
+    const r = await searchItems(kw);
+    if (r.status === 429) { out.push({ k, status: 'throttled' }); await new Promise((s) => setTimeout(s, 2500)); continue; }
+    const it = r.ok ? pick(r.body?.searchResult?.items, b.title, b.author) : null;
+    const status = !r.ok ? `error ${r.status}` : it ? 'found' : 'not found';
+    await q(`INSERT INTO comp_items (k,title,author,asin,image,matched,status,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,now())
+             ON CONFLICT (k) DO UPDATE SET asin=$4,image=$5,matched=$6,status=$7,updated_at=now()`,
+      [k, b.title, b.author, it?.asin || null, it?.images?.primary?.large?.url || null, it?.itemInfo?.title?.displayValue || null, status]);
+    out.push({ k, status, matched: it?.itemInfo?.title?.displayValue });
+    await new Promise((s) => setTimeout(s, 1100));
+  }
+  const left = todo.length - out.filter((o) => o.status !== 'throttled').length;
+  return { did: out, left };
+}

@@ -47,4 +47,4 @@ async function call(op: string, payload: any) {
 const RES = ['itemInfo.title', 'itemInfo.byLineInfo', 'itemInfo.classifications', 'itemInfo.contentInfo', 'itemInfo.externalIds', 'images.primary.large'];
 
 export const getItems = (asins: string[]) => call('getItems', { itemIds: asins.slice(0, 10), itemIdType: 'ASIN', resources: RES });
-export const searchItems = (keywords: string) => call('searchItems', { keywords, searchIndex: 'Books', itemCount: 10, resources: RES });
+export const searchItems = (keywords: string, itemCount = 10) => call('searchItems', { keywords, searchIndex: 'Books', itemCount, resources: RES });
