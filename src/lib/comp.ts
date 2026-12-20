@@ -8,6 +8,13 @@ export const COMP_NO_MATCH = new Set(["arran's obsession|jolie vines"]);
 /** Flat covers in place of the 3D mockups and audiobook squares Amazon returned (owner, 20 Dec 2026). null = show the title card. */
 const C = 'https://www.darkromancefan.com/covers/books/';
 export const COMP_COVER: Record<string, string | null> = {
+  "bullet to the heart|lea griffith": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1380129356i/18586075.jpg",
+  "beauty touched the beast|skye warren": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1496639129i/35307764.jpg",
+  "bought by the bratva|bianca cole": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1724406728i/218009010.jpg",
+  "doctor babymaker|madison faye": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1516373240i/37975294.jpg",
+  "crawl space|j.n. bamforth": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1757688532i/241474136.jpg",
+  "the missing link|j.m. sevilla": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1384114578i/18717917.jpg",
+  "arran's obsession|jolie vines": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1718365202i/209231358.jpg",
   'ruthless creatures|j.t. geissinger': C + 'ruthless-creatures.jpg',
   'vow of deception|rina kent': C + 'vow-of-deception.jpg',
   'nero|s.j. tilly': 'https://m.media-amazon.com/images/I/' + '41tpkEIIBYL._SL500_.jpg',
@@ -25,7 +32,6 @@ export const COMP_COVER: Record<string, string | null> = {
   'hans|s.j. tilly': C + 'hans-sj-tilly.jpg',
   'killing sarai|j.a. redmerski': C + 'killing-sarai.jpg',
   'dirty hearts|khardine gray': 'https://m.media-amazon.com/images/I/41YW5qOJPwL._SL500_.jpg',
-  'bullet to the heart|lea griffith': null,
   'private property|skye warren': C.replace('/books/', '/comp/') + 'private-property-skye-warren.jpg',
   'buy me|alexa riley': C.replace('/books/', '/comp/') + 'buy-me-alexa-riley.jpg',
   'coach|alexa riley': C.replace('/books/', '/comp/') + 'coach-alexa-riley.jpg',
@@ -40,6 +46,7 @@ export const COMP_COVER: Record<string, string | null> = {
 };
 /** Exact Amazon editions found by hand for books the first pass missed (20 Dec 2026). */
 export const COMP_ASIN: Record<string, string> = {
+  "bought by the bratva|bianca cole": "B07Y36VS91",
   'the death of jane lawrence|caitlin starling': '1250769582',
   'the auction (wages of sin)|sadie kincaid': 'B0FKYTDBKF',
   'the auction (club indulgence)|maggie cole': 'B0BGD2QYHS',
