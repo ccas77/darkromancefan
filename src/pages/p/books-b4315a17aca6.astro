@@ -3,10 +3,10 @@
 // with covers and Amazon links. Not in the sitemap, not linked anywhere, and search engines are told not to index it.
 import Base from '../../layouts/Base.astro';
 import { q } from '../../lib/db';
-import { compGroups, compKey } from '../../lib/comp';
+import { compGroups, compKey, COMP_NO_MATCH } from '../../lib/comp';
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 const rows = await q(`SELECT k, asin, image, status FROM comp_items`);
-const found = new Map(rows.map((r: any) => [r.k, r]));
+const found = new Map(rows.filter((r: any) => !COMP_NO_MATCH.has(r.k)).map((r: any) => [r.k, r]));
 const TAG = 'darkromfan-20';
 const link = (b: any, r: any) => r?.asin
   ? `https://www.amazon.com/dp/${r.asin}?tag=${TAG}`

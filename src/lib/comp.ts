@@ -3,6 +3,8 @@ import { q } from './db';
 import { searchItems } from './amazon-creators';
 
 export const compGroups = list as { name: string; type: string; comparesTo: string; books: { title: string; author: string }[] }[];
+/** Books whose Amazon match was the wrong edition: the page links them to an Amazon search instead. */
+export const COMP_NO_MATCH = new Set(['filthy|serena akeroyd', "arran's obsession|jolie vines"]);
 export const compKey = (t: string, a: string) => `${t}|${a}`.toLowerCase();
 
 const norm = (s: string) => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
