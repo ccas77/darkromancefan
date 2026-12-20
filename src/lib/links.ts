@@ -1,4 +1,5 @@
 import { env } from './env';
+import buyCodes from '../data/buy-codes.json';
 
 // Amazon Associates: amazon.com tag by default (most readers are in the US); OneLink on the
 // Associates account sends other countries to their own store. -20 only earns on amazon.com.
@@ -13,6 +14,9 @@ export function storeUrl(book: { title: string; author: string; isbn?: string | 
   }
   const tag = encodeURIComponent(env('AMAZON_TAG') || AMAZON_US_TAG);
   if (book.asin) return `https://www.amazon.com/dp/${book.asin}?tag=${tag}`;
+  // Checked ASINs for recommendations saved without any code (src/data/buy-codes.json, key "title|author" in lower case).
+  const known = book.isbn ? undefined : (buyCodes as Record<string, string>)[`${book.title}|${book.author}`.toLowerCase()];
+  if (known) return `https://www.amazon.com/dp/${known}?tag=${tag}`;
   // A print book's ASIN is its ISBN-10, so a checked ISBN takes readers straight to the book page.
   const isbn10 = toIsbn10(book.isbn);
   if (isbn10) return `https://www.amazon.com/dp/${isbn10}?tag=${tag}`;
