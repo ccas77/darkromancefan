@@ -22,9 +22,9 @@ export function pick(items: any[], title: string, author: string) {
     const nt = norm(t);
     const base = norm(t.split(/[:(\[]/)[0]);
     if (base === want) score += 6; else if (nt.startsWith(want)) score += 2; else if (nt.includes(want)) score += 1; else return { it, score: -1 };
-    if (BAD.test(t)) score -= 6;
-    if (/audio/i.test(binding)) score -= 6;
-    if (langs && langs !== '""' && !/English/.test(langs)) score -= 6;
+    if (BAD.test(t) || /audio/i.test(binding)) return { it, score: -1 };
+    if (langs && langs !== '""' && !/English/.test(langs)) return { it, score: -1 };
+    if (/[^\x00-\x7F\u00C0-\u017F\u2018-\u201D\u2013\u2014]/.test(t)) return { it, score: -1 };
     if (/Paperback/i.test(binding)) score += 2; else if (/Kindle/i.test(binding)) score += 1;
     if (!it.images?.primary?.large?.url) score -= 3;
     return { it, score };

@@ -271,3 +271,4 @@ CREATE TABLE IF NOT EXISTS comp_items (
   status TEXT,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+UPDATE comp_items SET status=NULL WHERE k IN ('filthy|serena akeroyd','arran''s obsession|jolie vines','the auction (kings of ruin)|l. knight') AND updated_at < '2026-12-20 18:05:00+00';
