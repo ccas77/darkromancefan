@@ -4,7 +4,7 @@ import { searchItems } from './amazon-creators';
 
 export const compGroups = list as { name: string; type: string; comparesTo: string; books: { title: string; author: string }[] }[];
 /** Books whose Amazon match was the wrong edition: the page links them to an Amazon search instead. */
-export const COMP_NO_MATCH = new Set(['filthy|serena akeroyd', "arran's obsession|jolie vines"]);
+export const COMP_NO_MATCH = new Set(["arran's obsession|jolie vines"]);
 /** Flat covers in place of the 3D mockups and audiobook squares Amazon returned (owner, 20 Dec 2026). null = show the title card. */
 const C = 'https://www.darkromancefan.com/covers/books/';
 export const COMP_COVER: Record<string, string | null> = {
@@ -26,7 +26,27 @@ export const COMP_COVER: Record<string, string | null> = {
   'killing sarai|j.a. redmerski': C + 'killing-sarai.jpg',
   'dirty hearts|khardine gray': 'https://m.media-amazon.com/images/I/41YW5qOJPwL._SL500_.jpg',
   'bullet to the heart|lea griffith': null,
-  'private property|skye warren': null,
+  'private property|skye warren': C.replace('/books/', '/comp/') + 'private-property-skye-warren.jpg',
+  'buy me|alexa riley': C.replace('/books/', '/comp/') + 'buy-me-alexa-riley.jpg',
+  'coach|alexa riley': C.replace('/books/', '/comp/') + 'coach-alexa-riley.jpg',
+  "the inmate's obsession|alexa riley": C.replace('/books/', '/comp/') + 'the-inmates-obsession.jpg',
+  'the professor|serena akeroyd': C + 'the-professor-akeroyd.jpg',
+  'the death of jane lawrence|caitlin starling': 'https://m.media-amazon.com/images/I/41LGuTazqXL._SL500_.jpg',
+  'the auction (wages of sin)|sadie kincaid': 'https://m.media-amazon.com/images/I/515y7Ix0BCL._SL500_.jpg',
+  'the auction (club indulgence)|maggie cole': 'https://m.media-amazon.com/images/I/516GVm35-rL._SL500_.jpg',
+  'the auction (kings of ruin)|l. knight': 'https://m.media-amazon.com/images/I/41P9mSZ4r6L._SL500_.jpg',
+  'filthy|serena akeroyd': 'https://m.media-amazon.com/images/I/417cZubg4OL._SL500_.jpg',
+  'the wife upstairs|rachel hawkins': 'https://m.media-amazon.com/images/I/51vt5S0IsyL._SL500_.jpg',
+};
+/** Exact Amazon editions found by hand for books the first pass missed (20 Dec 2026). */
+export const COMP_ASIN: Record<string, string> = {
+  'the death of jane lawrence|caitlin starling': '1250769582',
+  'the auction (wages of sin)|sadie kincaid': 'B0FKYTDBKF',
+  'the auction (club indulgence)|maggie cole': 'B0BGD2QYHS',
+  'the auction (kings of ruin)|l. knight': 'B0BHV14SJL',
+  'filthy|serena akeroyd': 'B08HRCYXX8',
+  'the wife upstairs|rachel hawkins': '1250245508',
+  'the professor|serena akeroyd': 'B07VDL3VX1',
 };
 export const compKey = (t: string, a: string) => `${t}|${a}`.toLowerCase();
 
