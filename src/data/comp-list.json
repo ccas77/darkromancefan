@@ -297,10 +297,6 @@
         "author": "J.T. Geissinger"
       },
       {
-        "title": "You",
-        "author": "Caroline Kepnes"
-      },
-      {
         "title": "Lovesick",
         "author": "Trisha Wolfe"
       },
@@ -398,18 +394,6 @@
       {
         "title": "The Darkest Waltz",
         "author": "Ashley R. King"
-      },
-      {
-        "title": "The Death of Jane Lawrence",
-        "author": "Caitlin Starling"
-      },
-      {
-        "title": "Rebecca",
-        "author": "Daphne du Maurier"
-      },
-      {
-        "title": "Mexican Gothic",
-        "author": "Silvia Moreno-Garcia"
       }
     ]
   },
@@ -467,20 +451,12 @@
         "author": "J.N. Bamforth"
       },
       {
-        "title": "Painter's Obsession",
-        "author": "Luna K. Wicked"
-      },
-      {
         "title": "Sutton Asylum",
         "author": "Kinsley Kincaid"
       },
       {
         "title": "24690",
         "author": "A.A. Dark"
-      },
-      {
-        "title": "Red Rabbit",
-        "author": "Devyn Rivers"
       },
       {
         "title": "Scream For Us",
@@ -514,36 +490,36 @@
         "author": "Brynne Weaver"
       },
       {
-        "title": "Death to Valentine's Day",
-        "author": "Catherine Cowles"
+        "title": "Dare Me",
+        "author": "Summer O'Toole"
       },
       {
-        "title": "Across the Vanishing Sky",
-        "author": "Catherine Cowles"
+        "title": "The Anatomy of Magic",
+        "author": "Alexis L. Menard"
       },
       {
-        "title": "My Killer Vacation",
-        "author": "Tessa Bailey"
+        "title": "Hollow",
+        "author": "Karina Halle"
       },
       {
-        "title": "A Killer Kind of Romance",
-        "author": "Letizia Lorini"
+        "title": "The Lies We Steal",
+        "author": "Monty Jay"
       },
       {
-        "title": "Love in the Time of Serial Killers",
-        "author": "Alicia Thompson"
+        "title": "Arran's Obsession",
+        "author": "Jolie Vines"
       },
       {
-        "title": "The Most Wonderful Crime of the Year",
-        "author": "Ally Carter"
+        "title": "Grave Matter",
+        "author": "Karina Halle"
       },
       {
-        "title": "Very Nice Funerals",
-        "author": "Jennifer Crusie"
+        "title": "Pink Ink",
+        "author": "Avina St. Graves"
       },
       {
-        "title": "Angels Fall",
-        "author": "Nora Roberts"
+        "title": "Killer of Mine",
+        "author": "Alexis Grace"
       }
     ]
   },
@@ -611,10 +587,6 @@
       {
         "title": "Older",
         "author": "Jennifer Hartmann"
-      },
-      {
-        "title": "Chasing the Wild",
-        "author": "Elliott Rose"
       }
     ]
   },
@@ -664,10 +636,6 @@
         "author": "Eva Marks"
       },
       {
-        "title": "Obsession",
-        "author": "Eva Marks"
-      },
-      {
         "title": "Killer Love",
         "author": "Ella Goode"
       },
@@ -701,10 +669,6 @@
       {
         "title": "Lessons in Sin",
         "author": "Pam Godwin"
-      },
-      {
-        "title": "Gabriel's Inferno",
-        "author": "Sylvain Reynard"
       },
       {
         "title": "The Heartbreaker",
@@ -746,20 +710,8 @@
         "author": "Nina G. Jones"
       },
       {
-        "title": "King of Wrath",
-        "author": "Ana Huang"
-      },
-      {
-        "title": "Twisted Hate",
-        "author": "Ana Huang"
-      },
-      {
         "title": "Painted Scars",
         "author": "Neva Altaj"
-      },
-      {
-        "title": "Descent",
-        "author": "Sam Mariano"
       },
       {
         "title": "Brutal Obsession",
@@ -792,6 +744,10 @@
       {
         "title": "Unprotected with the Mob Boss",
         "author": "Nicole Fox"
+      },
+      {
+        "title": "Wicked Lessons",
+        "author": "Siggy Shade"
       }
     ]
   },
@@ -800,10 +756,6 @@
     "type": "Trope",
     "comparesTo": "Wicked Lessons",
     "books": [
-      {
-        "title": "Sugar Daddies",
-        "author": "Jade West"
-      },
       {
         "title": "Call Me Daddy",
         "author": "Jade West"
@@ -829,14 +781,6 @@
         "author": "K. Webster"
       },
       {
-        "title": "Hush Hush",
-        "author": "Lucia Franco"
-      },
-      {
-        "title": "Little Dove",
-        "author": "Layla Frost"
-      },
-      {
         "title": "Beautifully Cruel",
         "author": "J.T. Geissinger"
       },
@@ -845,12 +789,16 @@
         "author": "Margot Scott"
       },
       {
-        "title": "Accidental Sugar Daddy",
-        "author": "Kaci Rose"
-      },
-      {
         "title": "Sugar Daddy",
         "author": "Sawyer Bennett"
+      },
+      {
+        "title": "Don't Tease Me",
+        "author": "Renee Rose"
+      },
+      {
+        "title": "Wicked Lessons",
+        "author": "Siggy Shade"
       }
     ]
   },
@@ -876,16 +824,8 @@
         "author": "Mila Finelli"
       },
       {
-        "title": "Daddy's Angel",
-        "author": "K.A. Knight"
-      },
-      {
         "title": "The Doctor",
         "author": "Nikki Sloane"
-      },
-      {
-        "title": "The Tryst",
-        "author": "Lauren Blakely"
       },
       {
         "title": "Claimed by the Mobster",
@@ -904,16 +844,8 @@
         "author": "Kaci Rose"
       },
       {
-        "title": "Tempt",
-        "author": "Melanie Harlow"
-      },
-      {
         "title": "Ex-Rated Attraction",
         "author": "K. Webster"
-      },
-      {
-        "title": "Charming Your Dad",
-        "author": "Sarah Blue"
       },
       {
         "title": "My Boyfriend's Mafia Daddy",
@@ -957,10 +889,6 @@
       {
         "title": "Older",
         "author": "Jennifer Hartmann"
-      },
-      {
-        "title": "Chasing the Wild",
-        "author": "Elliott Rose"
       },
       {
         "title": "Tyrant",
@@ -1140,14 +1068,6 @@
         "author": "Renee Rose"
       },
       {
-        "title": "One Dark Kiss",
-        "author": "Rebecca Zanetti"
-      },
-      {
-        "title": "King",
-        "author": "T.M. Frazier"
-      },
-      {
         "title": "Distorted (MM)",
         "author": "Nyla K."
       },
@@ -1163,10 +1083,6 @@
     "comparesTo": "I Will Break You",
     "books": [
       {
-        "title": "God of War",
-        "author": "Rina Kent"
-      },
-      {
         "title": "All the Lies",
         "author": "Rina Kent"
       },
@@ -1179,10 +1095,6 @@
         "author": "Neva Altaj"
       },
       {
-        "title": "King",
-        "author": "T.M. Frazier"
-      },
-      {
         "title": "Twisted Obsession",
         "author": "S. Massery"
       },
@@ -1191,28 +1103,32 @@
         "author": "Rebecca Zanetti"
       },
       {
-        "title": "The Darkest Hour",
-        "author": "Maya Banks"
-      },
-      {
         "title": "The Opportunist",
         "author": "Tarryn Fisher"
-      },
-      {
-        "title": "Forget Me Not",
-        "author": "Q.B. Tyler"
       },
       {
         "title": "Verity",
         "author": "Colleen Hoover"
       },
       {
-        "title": "Before I Go to Sleep",
-        "author": "S.J. Watson"
-      },
-      {
         "title": "Deliria",
         "author": "Ellie Sanders"
+      },
+      {
+        "title": "Alchemised",
+        "author": "SenLinYu"
+      },
+      {
+        "title": "Bratva and Betrayal: Kirill",
+        "author": "Deborah Garland"
+      },
+      {
+        "title": "Unapologetic Obsession",
+        "author": "Drethi A."
+      },
+      {
+        "title": "I Will Break You",
+        "author": "Gigi Styx"
       }
     ]
   },
@@ -1356,10 +1272,6 @@
         "author": "Arden Hart"
       },
       {
-        "title": "Delicious Prey",
-        "author": "Sonja Grey"
-      },
-      {
         "title": "Hitman's Prey",
         "author": "Mink"
       },
@@ -1372,20 +1284,20 @@
         "author": "Claire Marta"
       },
       {
-        "title": "Cry No More",
-        "author": "Linda Howard"
-      },
-      {
-        "title": "Brutal King",
-        "author": "Jagger Cole"
-      },
-      {
         "title": "Killer Crush",
         "author": "Ella Goode"
       },
       {
-        "title": "Meet Cute the Hitman",
-        "author": "Lucy Darling"
+        "title": "Vengeance is Mine",
+        "author": "Lee Savino"
+      },
+      {
+        "title": "Silent Vow",
+        "author": "Maya Alden"
+      },
+      {
+        "title": "Hitman",
+        "author": "C. Hallman and Isabella Starling"
       }
     ]
   },
@@ -1541,10 +1453,6 @@
         "author": "Ana Huang"
       },
       {
-        "title": "King of Wrath",
-        "author": "Ana Huang"
-      },
-      {
         "title": "Devil Mine",
         "author": "Khai Hara"
       },
@@ -1663,10 +1571,6 @@
         "author": "Terri Anne Browning"
       },
       {
-        "title": "Dirty Hearts",
-        "author": "Khardine Gray"
-      },
-      {
         "title": "Secret Baby for the Italian Mafia King",
         "author": "Lia Zari"
       },
@@ -1679,8 +1583,8 @@
         "author": "Theodora Taylor"
       },
       {
-        "title": "My Dark Ever After",
-        "author": "Giana Darling"
+        "title": "Consummate Ruin",
+        "author": "Margot Arden"
       }
     ]
   },
@@ -1769,10 +1673,6 @@
         "author": "Evie Rose"
       },
       {
-        "title": "The Devil's Den",
-        "author": "Penny Dee"
-      },
-      {
         "title": "Paid in Full (MM)",
         "author": "Brea Alepoú"
       },
@@ -1783,10 +1683,6 @@
       {
         "title": "Wicked Master",
         "author": "Sasha Leone"
-      },
-      {
-        "title": "Breaking Him",
-        "author": "Sherilee Gray"
       },
       {
         "title": "Unwanted",
@@ -1913,10 +1809,6 @@
       {
         "title": "Well Bred",
         "author": "Adriana Anders"
-      },
-      {
-        "title": "Coach",
-        "author": "Alexa Riley"
       }
     ]
   },
@@ -1954,24 +1846,20 @@
         "author": "Amelia Wilde"
       },
       {
-        "title": "Her Dark Promise",
-        "author": "Bria Rose"
-      },
-      {
         "title": "Beauty and the Daddy",
         "author": "Milli Rabbit"
       },
       {
-        "title": "Beauty and the Billionaire",
-        "author": "Jessica Clare"
-      },
-      {
-        "title": "Beauty Touched the Beast",
+        "title": "Beauty and the Professor",
         "author": "Skye Warren"
       },
       {
-        "title": "The Vixen and the Vet",
-        "author": "Katy Regnery"
+        "title": "Beauty of the Beast",
+        "author": "Rachel L. Demeter"
+      },
+      {
+        "title": "Beast of the Bayou",
+        "author": "C.J. North"
       }
     ]
   },
@@ -1989,18 +1877,6 @@
         "author": "Ellie Sanders"
       },
       {
-        "title": "Behind Closed Doors",
-        "author": "B.A. Paris"
-      },
-      {
-        "title": "The Housemaid",
-        "author": "Freida McFadden"
-      },
-      {
-        "title": "The Wife Upstairs",
-        "author": "Rachel Hawkins"
-      },
-      {
         "title": "Crowne Conspiracy trilogy",
         "author": "K Webster"
       },
@@ -2009,24 +1885,32 @@
         "author": "Kitty Thomas"
       },
       {
-        "title": "Rebecca",
-        "author": "Daphne du Maurier"
+        "title": "Dead of Summer",
+        "author": "A.J. Merlin"
       },
       {
-        "title": "Mexican Gothic",
-        "author": "Silvia Moreno-Garcia"
+        "title": "Mind to Bend",
+        "author": "Aurelia Knight"
       },
       {
-        "title": "The Death of Jane Lawrence",
-        "author": "Caitlin Starling"
+        "title": "I Will Break You",
+        "author": "Gigi Styx"
       },
       {
-        "title": "The Woman in White",
-        "author": "Wilkie Collins"
+        "title": "The Cruel Dark",
+        "author": "Bea Northwick"
       },
       {
-        "title": "Dragonwyck",
-        "author": "Anya Seton"
+        "title": "Alchemised",
+        "author": "SenLinYu"
+      },
+      {
+        "title": "Born, Darkly",
+        "author": "Trisha Wolfe"
+      },
+      {
+        "title": "Sweet Captivity",
+        "author": "Julia Sykes"
       }
     ]
   },
@@ -2060,24 +1944,28 @@
         "author": "Portia Lux"
       },
       {
-        "title": "The Wife Upstairs",
-        "author": "Rachel Hawkins"
-      },
-      {
-        "title": "Jane & Edward",
-        "author": "Melodie Edwards"
-      },
-      {
-        "title": "Jane Steele",
-        "author": "Lyndsay Faye"
-      },
-      {
-        "title": "The Flight of Gemma Hardy",
-        "author": "Margot Livesey"
-      },
-      {
         "title": "Irish Brute",
         "author": "Alix Key"
+      },
+      {
+        "title": "The Villain Duology",
+        "author": "Victoria Vale"
+      },
+      {
+        "title": "Soft Tissue Damage",
+        "author": "Lilith Vincent"
+      },
+      {
+        "title": "Possession",
+        "author": "B.J. Alpha"
+      },
+      {
+        "title": "The Nanny Contract",
+        "author": "K.C. Crowne"
+      },
+      {
+        "title": "The Cruel Dark",
+        "author": "Bea Northwick"
       }
     ]
   }
