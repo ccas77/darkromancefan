@@ -9,7 +9,7 @@ export const COMP_NO_MATCH = new Set(["arran's obsession|jolie vines"]);
 const C = 'https://www.darkromancefan.com/covers/books/';
 export const COMP_COVER: Record<string, string | null> = {
   "bullet to the heart|lea griffith": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1380129356i/18586075.jpg",
-  "beauty touched the beast|skye warren": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1496639129i/35307764.jpg",
+  "beauty touched the beast|skye warren": "/covers/comp/beauty-touched-the-beast.jpg",
   "bought by the bratva|bianca cole": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1724406728i/218009010.jpg",
   "doctor babymaker|madison faye": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1516373240i/37975294.jpg",
   "crawl space|j.n. bamforth": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1757688532i/241474136.jpg",
