@@ -8,8 +8,8 @@ export const COMP_NO_MATCH = new Set(["arran's obsession|jolie vines"]);
 /** Flat covers in place of the 3D mockups and audiobook squares Amazon returned (owner, 20 Dec 2026). null = show the title card. */
 const C = 'https://www.darkromancefan.com/covers/books/';
 export const COMP_COVER: Record<string, string | null> = {
-  "the villain duology|victoria vale": "https://m.media-amazon.com/images/I/41VmdoPcXGL._SL500_.jpg",
-  "don't tease me|renee rose": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1659750732i/61871682.jpg",
+  "the villain duology|victoria vale": "https://m.media-amazon.com/images/I/81H6+ICk4jL._UF1000,1000_QL80_.jpg",
+  "don't tease me|renee rose": "https://m.media-amazon.com/images/I/71CiH1tw9DL._AC_UF894,1000_QL80_.jpg",
   "bullet to the heart|lea griffith": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1380129356i/18586075.jpg",
   "beauty touched the beast|skye warren": "/covers/comp/beauty-touched-the-beast.jpg",
   "bought by the bratva|bianca cole": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1724406728i/218009010.jpg",
