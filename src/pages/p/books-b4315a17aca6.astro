@@ -3,7 +3,7 @@
 // with covers and Amazon links. Not in the sitemap, not linked anywhere, and search engines are told not to index it.
 import Base from '../../layouts/Base.astro';
 import { q } from '../../lib/db';
-import { compGroups, compKey, COMP_NO_MATCH, COMP_COVER, COMP_ASIN } from '../../lib/comp';
+import { compGroups, compKey, COMP_NO_MATCH, COMP_COVER, COMP_ASIN, compTo } from '../../lib/comp';
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 const rows = await q(`SELECT k, asin, image, status FROM comp_items`);
 const found = new Map(rows.filter((r: any) => !COMP_NO_MATCH.has(r.k)).map((r: any) => [r.k, r]));
@@ -24,6 +24,13 @@ const total = compGroups.reduce((n, g) => n + g.books.length, 0);
       <section id={`g${i}`} style="margin-bottom:2.5rem">
         <h2 style="font-size:1.3rem;border-bottom:1px solid #eee;padding-bottom:.3rem">{g.name} <span style="font-size:.8rem;color:#888;font-weight:normal">{g.type}</span></h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem">
+          {compTo(g.comparesTo).map((c) => (
+            <a href={`https://www.amazon.com/dp/${c.asin}?tag=${TAG}`} target="_blank" rel="sponsored nofollow noopener" style="text-decoration:none;color:inherit">
+              <img src={c.image} alt={`Cover of ${c.title} by ${c.author}`} loading="lazy" style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 0 0 3px #8b0000" />
+              <div style="font-size:.7rem;color:#8b0000;font-weight:700;margin-top:.35rem;text-transform:uppercase;letter-spacing:.04em">Compares to</div>
+              <div style="font-size:.85rem;font-weight:600;line-height:1.2">{c.title}</div>
+              <div style="font-size:.75rem;color:#777">{c.author}</div>
+            </a>))}
           {g.books.map((b) => { const k = compKey(b.title, b.author); const r0: any = found.get(k); let r: any = r0 && !COMP_NO_MATCH.has(k) ? { ...r0 } : (k in COMP_COVER ? {} : null); if (r && k in COMP_COVER) r.image = COMP_COVER[k]; if (r && COMP_ASIN[k]) r.asin = COMP_ASIN[k]; return (
             <a href={link(b, r)} target="_blank" rel="sponsored nofollow noopener" style="text-decoration:none;color:inherit">
               {r?.image

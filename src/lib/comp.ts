@@ -111,3 +111,19 @@ export async function fillComp(n: number, deadlineMs: number) {
   const left = todo.length - out.filter((o) => o.status !== 'throttled').length;
   return { did: out, left };
 }
+
+// "Compares to" books from the Sheet's last column, shown first in each group (owner's request 21 Dec 2026).
+const I = (id: string) => `https://m.media-amazon.com/images/I/${id}._SL500_.jpg`;
+export const COMP_TO: Record<string, { title: string; author: string; asin: string; image: string }> = {
+  'wicked lessons': { title: 'Wicked Lessons', author: 'Siggy Shade', asin: 'B0B1BH1H5C', image: I('51Z5+rYViqL') },
+  'i will break you': { title: 'I Will Break You', author: 'Gigi Styx', asin: 'B0DH39X44R', image: I('51zFL7xXF3L') },
+  'taming seraphine': { title: 'Taming Seraphine', author: 'Gigi Styx', asin: 'B0CK3HWVTD', image: I('51n-QPJKYoL') },
+  'snaring emberly': { title: 'Snaring Emberly', author: 'Gigi Styx', asin: 'B0CY88KRR4', image: I('41YnuEr7BKL') },
+  'breaking rosalind': { title: 'Breaking Rosalind', author: 'Gigi Styx', asin: 'B0D78N3CXK', image: I('418FgJsv9-L') },
+  'stalking ginevra': { title: 'Stalking Ginevra', author: 'Gigi Styx', asin: 'B0DSTTTP88', image: I('41DDe5f9H+L') },
+  'the keyhole': { title: 'The Keyhole', author: 'Gigi Styx', asin: 'B0FQ35KTJZ', image: I('418R4g+7SfL') },
+  'dance for daddy': { title: 'Dance for Daddy', author: 'Siggy Shade', asin: 'B0BXNCHNZR', image: I('31bZxb6VQmL') },
+  'breed for the beast': { title: 'Breed for the Beast', author: 'Siggy Shade', asin: 'B0C46ZLR4N', image: I('41r-UzBSoYL') },
+  'dinner with daddy': { title: 'Dinner with Daddy', author: 'Siggy Shade', asin: 'B0C1J7CRRJ', image: I('313YTEv30wL') },
+};
+export const compTo = (s: string) => (s || '').split(',').map((t) => COMP_TO[t.trim().toLowerCase()]).filter(Boolean);
