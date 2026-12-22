@@ -55,7 +55,7 @@ Book pages that already rank on Google but have no books-like section, best firs
 | 1 | /books/the-kiss-thief | 75 | 11.2 | DONE 19 Dec (16 books) |
 | 2 | /books/there-are-no-saints | 47 | 9.6 | DONE 20 Dec (19 books) |
 | 3 | /books/brutal-prince | 51 | 13.1 | DONE 21 Dec (19 books) |
-| 4 | /books/brutal-vows | 30 | 8.9 |  |
+| 4 | /books/brutal-vows | 30 | 8.9 | DONE 22 Dec (16 books) |
 | 5 | /books/sweet-temptation | 30 | 9.7 |  |
 | 6 | /books/stolen-heir | 28 | 7.4 |  |
 | 7 | /books/broken-whispers | 27 | 6.9 |  |
