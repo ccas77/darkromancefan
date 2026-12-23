@@ -38,7 +38,7 @@ Work down this list. When a page is done, write DONE + date in the status column
 | 28 | Captive / kidnapping dark romance (mafia guide only covers mafia kidnappings) | /best/kidnapping-dark-romance-books | 50 (checked 19 Dec: captive romance books 50; kidnapping phrases show no volume) | dark romance where he kidnaps her; kidnapping dark romance books; captive dark romance books | DONE 21 Dec (27 books: captor-captive classics, mafia/cartel, fantasy/fae, MM, she kidnaps him/her, why choose; linked from the tropes hub (Captive / kidnapping now points here); new book pages Deceptive Vows, Blurred Red Lines, Captive Prince, Tears of Tess; Books like Brutal Prince recs same run) |
 | 29 | Possessive / obsessive heroes | /best/possessive-dark-romance-books | 340 (checked 19 Dec: possessive dark romance books 140, possessive romance books 110, obsessive romance books 90): do this BEFORE row 28 | possessive dark romance books; obsessive hero dark romance; dark romance where he/she is obsessed | DONE 20 Dec (30 books: best, mafia, stalker, she is obsessed with him, MM, monster/fantasy, less dark; linked from the tropes hub, stalker and dark mafia guides; new book pages Eternal Captive, King of Wrath, Silent Vows, Bad Bishop; Books like There Are No Saints recs same run) |
 | 30 | Biker / MC dark romance (added 22 Dec by the daily session: no new row from the SEO review yet; 9 phrases in the 27 Nov autocomplete file, fresh autocomplete run 22 Dec found ~300 incl. dark mc romance books, mm biker dark romance, biker mafia dark romance, possessive biker romance books) | /best/biker-dark-romance-books | not checked | biker dark romance books; dark mc romance books; dark biker romance books; motorcycle club dark romance books; dark romance with biker; mm biker dark romance | DONE 22 Dec (16 books: dark MC classics, biker mafia/hitman, MM, possessive/second chance, less dark; linked from the tropes hub) |
-| 31 (candidate) | Cartel dark romance (15 autocomplete phrases: cartel romance books, cartel dark romance books, drug cartel romance books, cartel romance books latino fmc) | /best/cartel-romance-books | not checked | cartel romance books; cartel dark romance books | |
+| 31 | Cartel dark romance (15 autocomplete phrases: cartel romance books, cartel dark romance books, drug cartel romance books, cartel romance books latino fmc) | /best/cartel-romance-books | not checked | cartel romance books; cartel dark romance books | DONE 23 Dec (18 books: best cartel, Latina FMC, he kidnaps her, enemies to lovers incl. MM, cartel weddings/MC; linked from the tropes hub; new book pages Say I Do, A Vow of Hate, Painted Scars, Bound by Duty; Books like Sweet Temptation recs same run) |
 | 32 (candidate) | Dark romance with a happy ending / dark romance series | ? | not checked | dark romance books with happy ending; dark romance book series; dark romance series | |
 
 Rows 27-29 added 18 Dec by the daily session, after every original cluster was done. The SEO review can reorder or replace them.
@@ -56,7 +56,7 @@ Book pages that already rank on Google but have no books-like section, best firs
 | 2 | /books/there-are-no-saints | 47 | 9.6 | DONE 20 Dec (19 books) |
 | 3 | /books/brutal-prince | 51 | 13.1 | DONE 21 Dec (19 books) |
 | 4 | /books/brutal-vows | 30 | 8.9 | DONE 22 Dec (16 books) |
-| 5 | /books/sweet-temptation | 30 | 9.7 |  |
+| 5 | /books/sweet-temptation | 30 | 9.7 | DONE 23 Dec (12 books) |
 | 6 | /books/stolen-heir | 28 | 7.4 |  |
 | 7 | /books/broken-whispers | 27 | 6.9 |  |
 | 8 | /books/sick-boys | 27 | 21.0 |  |
