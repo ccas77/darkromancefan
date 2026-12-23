@@ -139,6 +139,16 @@ export function buildServer() {
     cover_url: z.string().url().nullable().optional(), year: z.number().int().min(1900).max(2100).nullable().optional(),
   };
 
+  // Normalised title/author match ("A and B" = "A & B", case and spacing ignored) used to link recommendations to a book page.
+  const NORM = (x: string) => `regexp_replace(regexp_replace(lower(trim(${x})), '\\s+(and|&)\\s+', ' & ', 'g'), '\\s+', ' ', 'g')`;
+  async function autolinkBook(id: number, title: string, author: string): Promise<string[]> {
+    const recLinks = await q<{ slug: string }>(`UPDATE book_recs r SET linked_book_id=$1 FROM books host
+      WHERE host.id=r.book_id AND r.linked_book_id IS NULL AND r.book_id<>$1 AND ${NORM('r.title')}=${NORM('$2::text')} AND ${NORM('r.author')}=${NORM('$3::text')} RETURNING host.slug`, [id, title, author]);
+    const guideLinks = await q<{ slug: string }>(`UPDATE guide_items i SET linked_book_id=$1 FROM guides g
+      WHERE g.id=i.guide_id AND i.linked_book_id IS NULL AND ${NORM('i.title')}=${NORM('$2::text')} AND ${NORM('i.author')}=${NORM('$3::text')} RETURNING g.slug`, [id, title, author]);
+    return [...recLinks.map((r) => `/books/${r.slug}`), ...guideLinks.map((g) => `/best/${g.slug}`)];
+  }
+
   s.registerTool('create_book', {
     description: "Add a new book. It goes live straight away, so check every fact and the cover first. Write the blurb in your own words (never copy publisher copy). Only include facts you have checked. For cover_url use Open Library: https://covers.openlibrary.org/b/id/<cover_i>-L.jpg from openlibrary.org/search.json. COVERS: never trust Open Library's first result (it often picks a foreign or omnibus edition). Download the image and look at it before using it: it must be the English edition of this exact book (right title, author, series number). Prefer the edition matching the ISBN via openlibrary.org/works/<id>/editions.json; if none is right, save the correct cover (e.g. from the Goodreads book page) as public/covers/books/<slug>.jpg in the repo (max 600px wide) and use https://www.darkromancefan.com/covers/books/<slug>.jpg.",
     inputSchema: bookFields,
@@ -150,11 +160,7 @@ export function buildServer() {
     await q(`UPDATE books SET status='published', updated_at=now() WHERE id=$1`, [b!.id]);
     await audit(ACTOR, 'publish_book', `book:${b!.id}`, `${a.title} by ${a.author}`);
     // Link this new page from every "books like" section and guide that already recommends it (same title and author, not yet linked).
-    const recLinks = await q<{ slug: string }>(`UPDATE book_recs r SET linked_book_id=$1 FROM books host
-      WHERE host.id=r.book_id AND r.linked_book_id IS NULL AND r.book_id<>$1 AND lower(trim(r.title))=lower(trim($2)) AND lower(trim(r.author))=lower(trim($3)) RETURNING host.slug`, [b!.id, a.title, a.author]);
-    const guideLinks = await q<{ slug: string }>(`UPDATE guide_items i SET linked_book_id=$1 FROM guides g
-      WHERE g.id=i.guide_id AND i.linked_book_id IS NULL AND lower(trim(i.title))=lower(trim($2)) AND lower(trim(i.author))=lower(trim($3)) RETURNING g.slug`, [b!.id, a.title, a.author]);
-    const linkedFrom = [...recLinks.map((r) => `/books/${r.slug}`), ...guideLinks.map((g) => `/best/${g.slug}`)];
+    const linkedFrom = await autolinkBook(b!.id, a.title, a.author);
     if (linkedFrom.length) await audit(ACTOR, 'autolink_book', `book:${b!.id}`, { linked_from: linkedFrom });
     await pingIndexNow([`/books/${b!.slug}`]);
     return `Book "${a.title}" is live at /books/${b!.slug}.` + (linkedFrom.length ? ` Linked from ${linkedFrom.length} existing recommendation(s): ${linkedFrom.join(', ')}.` : ' No existing recommendations matched its title and author; set linked_slug by hand where it is recommended.');
@@ -172,7 +178,10 @@ export function buildServer() {
     const sets = keys.map((k, i) => `${k}=$${i + 2}`).join(', ');
     await q(`UPDATE books SET ${sets}, updated_at=now() WHERE id=$1`, [b.id, ...keys.map((k) => k === 'tropes' ? changes[k].map((t: string) => t.toLowerCase()) : changes[k])]);
     await audit(ACTOR, 'update_book', `book:${b.id}`, { before, after: changes });
-    return `Updated ${b.title}: ${keys.join(', ')}.`;
+    // Also link any recommendation of this book that is still unlinked (e.g. written with "and" instead of "&").
+    const linkedFrom = await autolinkBook(b.id, changes.title ?? b.title, changes.author ?? b.author);
+    if (linkedFrom.length) await audit(ACTOR, 'autolink_book', `book:${b.id}`, { linked_from: linkedFrom });
+    return `Updated ${b.title}: ${keys.join(', ')}.` + (linkedFrom.length ? ` Now linked from ${linkedFrom.join(', ')}.` : '');
   }));
 
   s.registerTool('get_book_recs', {
