@@ -41,6 +41,12 @@ Work down this list. When a page is done, write DONE + date in the status column
 | 31 | Cartel dark romance (15 autocomplete phrases: cartel romance books, cartel dark romance books, drug cartel romance books, cartel romance books latino fmc) | /best/cartel-romance-books | not checked | cartel romance books; cartel dark romance books | DONE 23 Dec (18 books: best cartel, Latina FMC, he kidnaps her, enemies to lovers incl. MM, cartel weddings/MC; linked from the tropes hub; new book pages Say I Do, A Vow of Hate, Painted Scars, Bound by Duty; Books like Sweet Temptation recs same run) |
 | 32 | Dark romance with a happy ending (series part left for a later row) | /best/dark-romance-books-with-happy-ending | not checked (36 autocomplete phrases incl. dark romance with hea, mafia romance books with hea, stalker romance with hea, dark romance with no hea) | dark romance books with a happy ending; dark romance with hea; mafia romance books with happy endings; stalker romance with hea; dark romance books with no happy ending | DONE 24 Dec (25 books: best, mafia HEA, stalker HEA, spicy HEA, no HEA or cliffhanger; linked from the tropes hub; new book pages Violent Delights, Hearts of Darkness, Promises and Pomegranates, Killing Sarai; Books like Stolen Heir recs same run) |
 | 33 | Dark romance book series (added 22-24 Dec by the daily session; 94 autocomplete phrases with "series") | /best/dark-romance-series | not checked | dark romance series; dark romance book series; mafia romance series; bratva romance series; dark mm romance series; dark academia romance book series; dark fantasy romance book series; interconnected standalone dark romance series | DONE 25 Dec (30 books, all book ones: one-couple duets/trilogies, mafia/Bratva, MM + sapphic, dark academia, dark fantasy, interconnected standalones; FAQ answers "is haunting adeline / twist me / lights out a series"; linked from the tropes hub; new book pages Captive of the Crime Queen, Ricochet, Crooked Crows, The Bridge Kingdom, Ruthless Creatures; Books like Broken Whispers recs same run) |
+| 34 | Spiciest dark romance books (added 25 Dec by the SEO review: spice-level searches are our most common book-page queries; 77 autocomplete phrases with "spicy") | /best/spicy-dark-romance-books | not checked | spicy dark romance books; spiciest dark romance books; dark romance books very spicy; dark romance books extra spicy; best spicy dark romance books 2026; spicy dark romance books for beginners; spiciest mm dark romance books; spicy dark romance standalone books; are dark romance books spicy | |
+| 35 | Pregnancy dark romance (added 25 Dec by the SEO review; 28 autocomplete phrases) | /best/pregnancy-dark-romance-books | not checked | dark romance books with pregnancy; dark romance with pregnancy trope; dark romance books where the fmc gets pregnant; dark romance with accidental pregnancy; mafia romance books with pregnancy; mafia romance pregnancy trope; monster romance books with pregnancy | |
+| 36 | Virgin heroine dark romance (added 25 Dec by the SEO review; 17 autocomplete phrases) | /best/virgin-heroine-dark-romance-books | not checked | dark romance books with virgin fmc; dark romance books with virgin heroines; dark romance books where the girl is a virgin; mafia romance books with virgin heroine; dark romance where mmc is a virgin | |
+| 37 | Dark historical romance (added 25 Dec by the SEO review; 13 autocomplete phrases) | /best/dark-historical-romance-books | not checked | dark historical romance books; dark romance books historical; historical mafia romance books; forced marriage historical romance books; captive historical romance books; possessive historical romance books | |
+
+SEO review 25 Dec: rows 34-37 added from the 27 Nov autocomplete file; do them in order, checking Google Ads volumes first.
 
 Rows 27-29 added 18 Dec by the daily session, after every original cluster was done. The SEO review can reorder or replace them.
 
@@ -48,7 +54,7 @@ SEO review 18 Dec: order of rows 27-29 kept (no search data favours one yet); ch
 
 Daily session 19 Dec: volumes checked (Google Ads, US). Next guide is row 29 (possessive, 340/month), then row 28 (kidnapping/captive, 50).
 
-## "Books like" queue (SEO review 18 Dec)
+## "Books like" queue (SEO review 18 Dec; items 11-16 added 25 Dec)
 Book pages that already rank on Google but have no books-like section, best first. Write DONE + date when finished.
 
 | Order | Page | Impressions (7 days) | Position | Status |
@@ -63,6 +69,12 @@ Book pages that already rank on Google but have no books-like section, best firs
 | 8 | /books/sick-boys | 27 | 21.0 |  |
 | 9 | /books/born-darkly | 25 | 8.0 |  |
 | 10 | /books/unhinged | 25 | 8.6 |  |
+| 11 | /books/like-you-hate-me (added 25 Dec) | 167 | 8.6 |  |
+| 12 | /books/wicked-lessons (added 25 Dec) | 138 | 7.1 |  |
+| 13 | /books/pretty-monster (added 25 Dec; check it has no section yet) | 111 | 9.2 |  |
+| 14 | /books/her-soul-to-take (added 25 Dec; check it has no section yet) | 75 | 12.4 |  |
+| 15 | /books/burning-heaven (added 25 Dec) | 22 (title query) | 8.5 |  |
+| 16 | /books/tormentor-mine (added 25 Dec) | 52 | 8.0 |  |
 
 ## Long-tail modifiers worth a section heading on most guides
 with a happy ending · standalone · MM · sapphic · funny / dark rom-com · spicy · less dark · darker · with a strong FMC · he falls first · where he kidnaps her · where the villain gets the girl · with a virgin heroine · with a curvy FMC · with age gap · masked man · with a plot twist
