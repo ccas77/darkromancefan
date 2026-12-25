@@ -40,7 +40,7 @@ Work down this list. When a page is done, write DONE + date in the status column
 | 30 | Biker / MC dark romance (added 22 Dec by the daily session: no new row from the SEO review yet; 9 phrases in the 27 Nov autocomplete file, fresh autocomplete run 22 Dec found ~300 incl. dark mc romance books, mm biker dark romance, biker mafia dark romance, possessive biker romance books) | /best/biker-dark-romance-books | not checked | biker dark romance books; dark mc romance books; dark biker romance books; motorcycle club dark romance books; dark romance with biker; mm biker dark romance | DONE 22 Dec (16 books: dark MC classics, biker mafia/hitman, MM, possessive/second chance, less dark; linked from the tropes hub) |
 | 31 | Cartel dark romance (15 autocomplete phrases: cartel romance books, cartel dark romance books, drug cartel romance books, cartel romance books latino fmc) | /best/cartel-romance-books | not checked | cartel romance books; cartel dark romance books | DONE 23 Dec (18 books: best cartel, Latina FMC, he kidnaps her, enemies to lovers incl. MM, cartel weddings/MC; linked from the tropes hub; new book pages Say I Do, A Vow of Hate, Painted Scars, Bound by Duty; Books like Sweet Temptation recs same run) |
 | 32 | Dark romance with a happy ending (series part left for a later row) | /best/dark-romance-books-with-happy-ending | not checked (36 autocomplete phrases incl. dark romance with hea, mafia romance books with hea, stalker romance with hea, dark romance with no hea) | dark romance books with a happy ending; dark romance with hea; mafia romance books with happy endings; stalker romance with hea; dark romance books with no happy ending | DONE 24 Dec (25 books: best, mafia HEA, stalker HEA, spicy HEA, no HEA or cliffhanger; linked from the tropes hub; new book pages Violent Delights, Hearts of Darkness, Promises and Pomegranates, Killing Sarai; Books like Stolen Heir recs same run) |
-| 33 (candidate) | Dark romance book series | ? | not checked | dark romance book series; dark romance series; dark mm romance series; bratva romance series | |
+| 33 | Dark romance book series (added 22-24 Dec by the daily session; 94 autocomplete phrases with "series") | /best/dark-romance-series | not checked | dark romance series; dark romance book series; mafia romance series; bratva romance series; dark mm romance series; dark academia romance book series; dark fantasy romance book series; interconnected standalone dark romance series | DONE 25 Dec (30 books, all book ones: one-couple duets/trilogies, mafia/Bratva, MM + sapphic, dark academia, dark fantasy, interconnected standalones; FAQ answers "is haunting adeline / twist me / lights out a series"; linked from the tropes hub; new book pages Captive of the Crime Queen, Ricochet, Crooked Crows, The Bridge Kingdom, Ruthless Creatures; Books like Broken Whispers recs same run) |
 
 Rows 27-29 added 18 Dec by the daily session, after every original cluster was done. The SEO review can reorder or replace them.
 
@@ -59,7 +59,7 @@ Book pages that already rank on Google but have no books-like section, best firs
 | 4 | /books/brutal-vows | 30 | 8.9 | DONE 22 Dec (16 books) |
 | 5 | /books/sweet-temptation | 30 | 9.7 | DONE 23 Dec (12 books) |
 | 6 | /books/stolen-heir | 28 | 7.4 | DONE 24 Dec (16 books) |
-| 7 | /books/broken-whispers | 27 | 6.9 |  |
+| 7 | /books/broken-whispers | 27 | 6.9 | DONE 25 Dec (13 books) |
 | 8 | /books/sick-boys | 27 | 21.0 |  |
 | 9 | /books/born-darkly | 25 | 8.0 |  |
 | 10 | /books/unhinged | 25 | 8.6 |  |
