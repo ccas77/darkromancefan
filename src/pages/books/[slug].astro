@@ -19,9 +19,22 @@ const site = String(Astro.site || 'https://www.darkromancefan.com').replace(/\/$
 const recsLd = recs.count ? { '@context': 'https://schema.org', '@type': 'ItemList', name: `Books like ${book.title}`, numberOfItems: recs.count,
   itemListElement: recs.sections.flatMap((x) => x.recs).map((r, i) => ({ '@type': 'ListItem', position: i + 1,
     item: { '@type': 'Book', name: r.title, author: { '@type': 'Person', name: r.author }, ...(r.linked_slug ? { url: `${site}/books/${r.linked_slug}` } : {}) } })) } : null;
+// Promise "reader ratings" only when the page has at least one (SEO review 25 Dec).
 const pageTitle = recs.count
   ? `${book.title} by ${book.author}: ${recs.count} books like it, spice level & tropes | Dark Romance Fan`
-  : `${book.title} by ${book.author}: spice level, tropes & reader ratings | Dark Romance Fan`;
+  : rating.n
+    ? `${book.title} by ${book.author}: spice level, tropes & reader ratings | Dark Romance Fan`
+    : `${book.title} by ${book.author}: spice level & tropes | Dark Romance Fan`;
+// "Is <Title> a standalone?" answer, from the series field and the standalone trope. Left out when we can't tell.
+const standalone = (() => {
+  const isStandalone = book.tropes.some((t: string) => t.toLowerCase() === 'standalone');
+  const m = book.series ? String(book.series).match(/^(.*?)\s*#\s*(\d+(?:\.\d+)?)\s*$/) : null;
+  const name = m ? m[1].trim() : (book.series ? String(book.series).trim() : '');
+  const the = (n: string) => (/^the\s/i.test(n) ? n : `the ${n}`) + (/(series|trilogy|duet|duology|saga|quartet|universe|chronicles|volumes)$/i.test(n) ? '' : ' series');
+  if (isStandalone) return name ? `Yes. It is part of ${the(name)}, but it stands alone.` : 'Yes, a standalone.';
+  if (m) return `It is book ${m[2]} of ${the(name)}.`;
+  return null;
+})();
 const pageDesc = recs.count
   ? `${recs.count} books like ${book.title}, from less dark reads to darker ones, MM and sapphic picks. ${book.blurb}`.slice(0, 300)
   : `${book.blurb} Reader ratings for spice and darkness, trope tags and comments.`;
@@ -48,6 +61,7 @@ if (!Astro.url.search) Astro.response.headers.set('Cache-Control', 'public, s-ma
         </div>
         <h2 style="font-size:1.05rem;margin:1.2rem 0 .3rem;letter-spacing:0">What is {book.title} about?</h2>
         <p style="font-size:1.08rem">{book.blurb}</p>
+        {standalone && <p id="standalone"><strong>Is {book.title} a standalone?</strong> {standalone}</p>}
         {book.spice_note && <>
           <h2 id="spice" style="font-size:1.05rem;margin:1.2rem 0 .3rem;letter-spacing:0">How spicy is {book.title}?</h2>
           <p>{book.spice_note}</p>
@@ -80,7 +94,7 @@ if (!Astro.url.search) Astro.response.headers.set('Cache-Control', 'public, s-ma
   <div class="wrap narrow">
     <section id="tropes" style="padding-top:20px">
       <div class="eyebrow">Tagged by readers</div>
-      <h2>Tropes</h2>
+      <h2>{book.title} tropes</h2>
       <p class="meta">Tap a trope to agree with it, or add one we've missed.</p>
       <div class="tags">
         {allTropes.map((t) => (

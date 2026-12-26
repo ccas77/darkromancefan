@@ -82,7 +82,7 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=600, stale-while-r
     <ul class="tropelist">
       {tropes.map(([t, d]) => <li><a href={tropeHref(t)}><strong>{t[0].toUpperCase() + t.slice(1)}</strong></a>: {d}</li>)}
     </ul>
-    <p class="meta">Browse every trope on the site at <a href="/tropes">dark romance by trope</a>, or go straight to the <a href="/best">reading guides</a>.</p>
+    <p class="meta">Browse all the <a href="/tropes">dark romance tropes</a> on the site, or go straight to the <a href="/best">reading guides</a>.</p>
 
     {guides.length > 0 && <>
       <h2>Dark romance books by subgenre</h2>
