@@ -75,7 +75,7 @@ Book pages that already rank on Google but have no books-like section, best firs
 | 11 | /books/like-you-hate-me (added 25 Dec) | 167 | 8.6 | DONE 29 Dec (13 books) |
 | 12 | /books/wicked-lessons (added 25 Dec) | 138 | 7.1 | DONE 30 Dec (14 books) |
 | 13 | /books/pretty-monster (added 25 Dec; check it has no section yet) | 111 | 9.2 | DONE 31 Dec (15 books) |
-| 14 | /books/her-soul-to-take (added 25 Dec; check it has no section yet) | 75 | 12.4 |  |
+| 14 | /books/her-soul-to-take (added 25 Dec; check it has no section yet) | 75 | 12.4 | DONE 1 Jan (13 books) |
 | 15 | /books/burning-heaven (added 25 Dec) | 22 (title query) | 8.5 |  |
 | 16 | /books/tormentor-mine (added 25 Dec) | 52 | 8.0 |  |
 
