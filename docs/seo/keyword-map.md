@@ -48,6 +48,9 @@ Work down this list. When a page is done, write DONE + date in the status column
 | 38 | Bratva / Russian mafia romance (added 30 Dec by the daily session: every row above was done; 21 autocomplete phrases with "bratva", until now only one section of the dark mafia guide) | /best/bratva-romance-books | not checked | bratva romance books; bratva dark romance books; best bratva romance books; russian bratva romance books; bratva mafia romance books; bratva romance series; mm bratva romance | DONE 30 Dec (16 books: start here, arranged/forced marriage, he kidnaps her, Bratva heirs at college + MM, revenge; linked from the tropes hub; new book pages Brutal Obsession, Pretty When He Bleeds, King of Corium; Books like Wicked Lessons recs same run) |
 | 39 | Strong / morally grey FMC dark romance (added 31 Dec by the daily session: every row above was done; ~25 autocomplete phrases: dark romance with strong fmc / strong female lead / dominant female lead / unhinged or morally grey fmc / fmc is the villain / mafia romance strong fmc) | /best/dark-romance-books-with-strong-fmc | not checked | dark romance books with a strong fmc; dark romance with strong female lead; mafia romance books strong fmc; dark romance with morally grey fmc; dark romance where the fmc is the villain; dark romance with dominant female lead | DONE 31 Dec (27 books: best, mafia, FMC is the villain/killer, she is obsessed with him, dominant female lead, fierce fantasy FMC, bully where she fights back; linked from the tropes hub; new book pages Pink Ink, Insidious Obsession, The Serpent and the Wings of Night; Books like Pretty Monster recs same run) |
 | 40 | Hitman / assassin romance (added 1 Jan by the daily session: every row above was done; 7 autocomplete phrases: hitman romance books, hitman dark romance books, hitman romance novels, hitman romance series, assassin romance books; no overlap with other guides) | /best/hitman-romance-books | not checked | hitman romance books; hitman romance; hitman dark romance books; hitman romance series; assassin romance books | DONE 1 Jan (16 books: dark hitman, she's the assassin, series, funny, MM; linked from the tropes hub) |
+| 41 | Dark fantasy romance, not fae-specific (added 1 Jan by the SEO review: ~100 autocomplete phrases with "dark fantasy"; head term very competitive, so aim at the long tail) | /best/dark-fantasy-romance-books | check Google Ads first | dark fantasy romance books; dark fantasy romance books for adults; best dark fantasy romance books spicy; dark fantasy romance book series; captive fantasy romance books; dark fantasy academy romance books; dark bully fantasy romance books; dark fantasy romance books enemies to lovers; dark fantasy romance books for beginners | |
+
+SEO review 1 Jan: the map has run out. Do row 41, then add a new guide only for a cluster with 10+ autocomplete phrases that no guide covers; otherwise use the guide slot to strengthen one page-2 guide a day (list in gsc-notes.md).
 
 SEO review 25 Dec: rows 34-37 added from the 27 Nov autocomplete file; do them in order, checking Google Ads volumes first.
 
@@ -57,7 +60,7 @@ SEO review 18 Dec: order of rows 27-29 kept (no search data favours one yet); ch
 
 Daily session 19 Dec: volumes checked (Google Ads, US). Next guide is row 29 (possessive, 340/month), then row 28 (kidnapping/captive, 50).
 
-## "Books like" queue (SEO review 18 Dec; items 11-16 added 25 Dec)
+## "Books like" queue (SEO review 18 Dec; items 11-16 added 25 Dec; items 17-24 added 1 Jan)
 Book pages that already rank on Google but have no books-like section, best first. Write DONE + date when finished.
 
 | Order | Page | Impressions (7 days) | Position | Status |
@@ -78,6 +81,14 @@ Book pages that already rank on Google but have no books-like section, best firs
 | 14 | /books/her-soul-to-take (added 25 Dec; check it has no section yet) | 75 | 12.4 | DONE 1 Jan (13 books) |
 | 15 | /books/burning-heaven (added 25 Dec) | 22 (title query) | 8.5 |  |
 | 16 | /books/tormentor-mine (added 25 Dec) | 52 | 8.0 |  |
+| 17 | /books/say-i-do (added 1 Jan) | 257 | 7.9 |  |
+| 18 | /books/ricochet (added 1 Jan) | 232 | 8.3 |  |
+| 19 | /books/dante (added 1 Jan) | 161 | 9.3 |  |
+| 20 | /books/the-kidnapping-of-roan-sinclair (added 1 Jan) | 122 | 8.0 |  |
+| 21 | /books/the-predator (added 1 Jan) | 119 | 10.1 |  |
+| 22 | /books/call-the-coroner (added 1 Jan) | 85 | 8.1 |  |
+| 23 | /books/butcher-blackbird (added 1 Jan; 9 "books like" autocomplete phrases; check it has no section yet) | - | - |  |
+| 24 | /books/god-of-malice (added 1 Jan; 8 "books like" autocomplete phrases; check it has no section yet) | - | - |  |
 
 ## Long-tail modifiers worth a section heading on most guides
 with a happy ending · standalone · MM · sapphic · funny / dark rom-com · spicy · less dark · darker · with a strong FMC · he falls first · where he kidnaps her · where the villain gets the girl · with a virgin heroine · with a curvy FMC · with age gap · masked man · with a plot twist
